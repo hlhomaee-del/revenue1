@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CBCS Revenue Cycle & Claim Lifecycle Interactive Mastery Lab</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --blue: #3B82F6; --blue-light: #EFF6FF; --blue-dark: #1D4ED8;
+    --green: #22C55E; --green-light: #F0FDF4; --green-dark: #15803D;
+    --yellow: #F59E0B; --yellow-light: #FFFBEB; --yellow-dark: #B45309;
+    --red: #EF4444; --red-light: #FEF2F2; --red-dark: #B91C1C;
+    --purple: #8B5CF6; --purple-light: #F5F3FF; --purple-dark: #6D28D9;
+    --orange: #F97316; --orange-light: #FFF7ED;
+    --pink: #EC4899; --pink-light: #FDF2F8;
+    --teal: #14B8A6; --teal-light: #F0FDFA;
+    --bg: #F8FAFF;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(59,130,246,0.10);
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── TOP HEADER ── */
+  #site-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 40%, #f093fb 100%);
+    padding: 18px 24px 14px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(102,126,234,0.35);
+    position: sticky; top: 0; z-index: 100;
+  }
+  #site-header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.1rem, 3vw, 1.7rem);
+    color: #fff;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  #site-header p {
+    color: rgba(255,255,255,0.88);
+    font-size: 0.82rem;
+    margin-top: 2px;
+  }
+  #header-stats {
+    display: flex; justify-content: center; gap: 18px; margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 3px 14px;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── MAIN NAV TABS ── */
+  #main-nav {
+    display: flex; overflow-x: auto; gap: 4px;
+    background: #fff;
+    padding: 8px 12px 0;
+    border-bottom: 3px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    position: sticky; top: 84px; z-index: 90;
+    scrollbar-width: none;
+  }
+  #main-nav::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 9px 18px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    border-radius: 10px 10px 0 0;
+    transition: all 0.22s;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { background: var(--blue-light); color: var(--blue-dark); }
+  .nav-tab.active {
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    border-bottom-color: var(--blue);
+  }
+
+  /* ── CONTENT AREA ── */
+  #content-area { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; }
+  .tab-panel { display: none; animation: fadeIn 0.35s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SECTION INTRO BOX ── */
+  .section-intro {
+    background: linear-gradient(135deg, var(--blue-light) 0%, var(--purple-light) 100%);
+    border: 2px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .section-intro h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: var(--blue-dark);
+    margin-bottom: 8px;
+  }
+  .learn-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px; margin-top: 12px;
+  }
+  .learn-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    border-left: 4px solid var(--blue);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .learn-item span { display: block; color: var(--text-muted); font-weight: 400; font-size: 0.78rem; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+    border: 1.5px solid var(--border);
+  }
+  .card-blue { border-left: 5px solid var(--blue); background: var(--blue-light); }
+  .card-green { border-left: 5px solid var(--green); background: var(--green-light); }
+  .card-yellow { border-left: 5px solid var(--yellow); background: var(--yellow-light); }
+  .card-red { border-left: 5px solid var(--red); background: var(--red-light); }
+  .card-purple { border-left: 5px solid var(--purple); background: var(--purple-light); }
+  .card-orange { border-left: 5px solid var(--orange); background: var(--orange-light); }
+  .card-teal { border-left: 5px solid var(--teal); background: var(--teal-light); }
+  .card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+  .card-blue h3 { color: var(--blue-dark); }
+  .card-green h3 { color: var(--green-dark); }
+  .card-yellow h3 { color: var(--yellow-dark); }
+  .card-red h3 { color: var(--red-dark); }
+  .card-purple h3 { color: var(--purple-dark); }
+  .card-orange h3 { color: #C2410C; }
+  .card-teal h3 { color: #0F766E; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    transition: all 0.18s;
+    text-decoration: none;
+  }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(59,130,246,0.35); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-purple:hover { background: var(--purple-dark); transform: translateY(-1px); }
+  .btn-orange { background: var(--orange); color: #fff; }
+  .btn-orange:hover { background: #EA580C; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--blue);
+    border: 2px solid var(--blue); padding: 8px 18px;
+  }
+  .btn-outline:hover { background: var(--blue); color: #fff; }
+  .btn-sm { padding: 6px 14px; font-size: 0.80rem; }
+
+  /* ── QUESTIONS ── */
+  .question-block {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+  .q-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .q-label-recog { background: #DBEAFE; color: #1E40AF; }
+  .q-label-under { background: #D1FAE5; color: #065F46; }
+  .q-label-apply { background: #FEF3C7; color: #92400E; }
+  .q-label-analyze { background: #EDE9FE; color: #5B21B6; }
+  .q-label-workflow { background: #FCE7F3; color: #9D174D; }
+  .q-label-higher { background: #FEE2E2; color: #991B1B; }
+  .q-label-prior { background: #E0F2FE; color: #0369A1; }
+
+  .question-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.55;
+  }
+  .answer-options { display: flex; flex-direction: column; gap: 8px; }
+  .answer-btn {
+    background: #F8FAFF;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: left;
+    transition: all 0.18s;
+    color: var(--text);
+  }
+  .answer-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-light); }
+  .answer-btn.correct { background: var(--green-light); border-color: var(--green); color: var(--green-dark); }
+  .answer-btn.incorrect { background: var(--red-light); border-color: var(--red); color: var(--red-dark); }
+  .answer-btn.reveal-correct { background: #D1FAE5; border-color: var(--green); }
+  .answer-btn:disabled { cursor: default; }
+
+  .rationale-box {
+    display: none;
+    background: linear-gradient(135deg, #F0FDF4 0%, #EFF6FF 100%);
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 14px;
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+  .rationale-box.show { display: block; animation: fadeIn 0.3s ease; }
+  .rationale-box .r-correct { color: var(--green-dark); font-weight: 800; margin-bottom: 6px; }
+  .rationale-box .r-wrong { color: var(--red-dark); font-weight: 700; margin-top: 8px; }
+  .rationale-box .r-clue { color: var(--blue-dark); font-weight: 700; margin-top: 8px; }
+  .rationale-box .r-trap { color: var(--yellow-dark); font-weight: 700; margin-top: 8px; background: var(--yellow-light); padding: 6px 10px; border-radius: 8px; border-left: 3px solid var(--yellow); }
+
+  .points-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #F59E0B, #EF4444);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ── ACCORDION ── */
+  .accordion-item {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .accordion-header {
+    padding: 14px 18px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.93rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    transition: background 0.18s;
+    user-select: none;
+  }
+  .accordion-header:hover { background: var(--blue-light); }
+  .accordion-header .acc-icon { font-size: 1.1rem; transition: transform 0.25s; }
+  .accordion-body {
+    display: none;
+    padding: 0 18px 16px;
+    background: #fff;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    border-top: 1px solid var(--border);
+  }
+  .accordion-body.open { display: block; animation: fadeIn 0.25s ease; }
+  .accordion-header.open .acc-icon { transform: rotate(180deg); }
+
+  /* ── TRAP ALERT ── */
+  .trap-alert {
+    background: linear-gradient(135deg, var(--yellow-light), #FEF9C3);
+    border: 2px dashed var(--yellow);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .trap-alert .trap-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .trap-alert strong { display: block; color: var(--yellow-dark); font-size: 0.85rem; margin-bottom: 2px; }
+  .trap-alert p { font-size: 0.83rem; color: var(--yellow-dark); }
+
+  /* ── WHY THIS MATTERS ── */
+  .wtm-btn {
+    background: var(--teal-light);
+    border: 2px solid var(--teal);
+    border-radius: 50px;
+    padding: 7px 16px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #0F766E;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.18s;
+    margin: 8px 0;
+    font-family: 'Nunito', sans-serif;
+  }
+  .wtm-btn:hover { background: var(--teal); color: #fff; }
+  .wtm-reveal {
+    display: none;
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 8px 0 12px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .wtm-reveal.show { display: block; animation: fadeIn 0.25s ease; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--border);
+    border-radius: 20px;
+    height: 12px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    transition: width 0.5s ease;
+  }
+
+  /* ── WORKFLOW TIMELINE ── */
+  .workflow-timeline {
+    display: flex; flex-wrap: wrap; gap: 0;
+    margin: 18px 0; position: relative;
+  }
+  .wf-step {
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 80px; flex: 1;
+    position: relative;
+    cursor: pointer;
+  }
+  .wf-step::after {
+    content: '→';
+    position: absolute;
+    right: -8px; top: 22px;
+    color: var(--blue); font-size: 1rem; font-weight: 900;
+    z-index: 2;
+  }
+  .wf-step:last-child::after { display: none; }
+  .wf-num {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 10px rgba(59,130,246,0.3);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .wf-step:hover .wf-num { transform: scale(1.15); }
+  .wf-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 6px;
+    color: var(--text);
+    max-width: 75px;
+    line-height: 1.2;
+  }
+  .wf-step .wf-tooltip {
+    display: none;
+    position: absolute;
+    top: 60px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    width: 180px;
+    z-index: 50;
+    line-height: 1.4;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+  .wf-step:hover .wf-tooltip { display: block; }
+
+  /* ── DRAG AND DROP ── */
+  #drag-container { margin: 18px 0; }
+  .drag-pool {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    background: var(--blue-light);
+    border: 2px dashed var(--blue);
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 80px;
+    margin-bottom: 16px;
+  }
+  .drag-target {
+    background: #F1F5F9;
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 12px;
+    min-height: 200px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .drag-item {
+    background: #fff;
+    border: 2px solid var(--blue);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: grab;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+    user-select: none;
+    transition: all 0.15s;
+    touch-action: none;
+  }
+  .drag-item:hover { background: var(--blue-light); box-shadow: 0 2px 8px rgba(59,130,246,0.2); }
+  .drag-item.dragging { opacity: 0.4; }
+  .drag-item.placed {
+    border-color: var(--green); color: var(--green-dark);
+    background: var(--green-light);
+  }
+  .drag-slot {
+    background: #fff;
+    border: 2px dashed #CBD5E1;
+    border-radius: 8px;
+    padding: 8px 14px;
+    min-height: 40px;
+    font-size: 0.78rem;
+    color: #94A3B8;
+    display: flex; align-items: center;
+    position: relative;
+  }
+  .drag-slot.over { border-color: var(--blue); background: var(--blue-light); }
+  .slot-num {
+    font-weight: 900; color: var(--blue); margin-right: 8px; font-size: 0.9rem;
+  }
+
+  /* ── BADGES ── */
+  .badge-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .badge {
+    display: flex; flex-direction: column; align-items: center;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    min-width: 90px;
+    opacity: 0.4;
+    transition: all 0.3s;
+    text-align: center;
+  }
+  .badge.earned {
+    opacity: 1;
+    border-color: var(--yellow);
+    box-shadow: 0 0 14px rgba(245,158,11,0.3);
+    background: var(--yellow-light);
+  }
+  .badge-icon { font-size: 1.8rem; margin-bottom: 4px; }
+  .badge-name { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); }
+  .badge.earned .badge-name { color: var(--yellow-dark); }
+
+  /* ── HOVER GLOSSARY ── */
+  .glossary-term {
+    border-bottom: 2px dotted var(--blue);
+    cursor: help;
+    color: var(--blue-dark);
+    font-weight: 700;
+    position: relative;
+  }
+  .glossary-term:hover::after {
+    content: attr(data-def);
+    position: absolute;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.76rem;
+    width: 230px;
+    z-index: 200;
+    line-height: 1.45;
+    font-weight: 400;
+    pointer-events: none;
+    white-space: normal;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+
+  /* ── SCENARIO PANEL ── */
+  .scenario-panel {
+    background: linear-gradient(135deg, var(--purple-light), var(--blue-light));
+    border: 2px solid var(--purple);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .scenario-panel .scenario-label {
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--purple-dark);
+    margin-bottom: 8px;
+  }
+  .scenario-panel .scenario-text {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.6;
+    font-style: italic;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+  }
+
+  /* ── STEP CARD ── */
+  .step-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .step-card:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(59,130,246,0.15); transform: translateY(-2px); }
+  .step-card .sc-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 0.88rem; color: #fff; flex-shrink: 0;
+  }
+  .step-card .sc-body h4 { font-size: 0.93rem; font-weight: 800; margin-bottom: 3px; }
+  .step-card .sc-body p { font-size: 0.82rem; color: var(--text-muted); }
+  .step-card .sc-detail {
+    display: none; margin-top: 10px; font-size: 0.84rem; line-height: 1.65;
+    border-top: 1px solid var(--border); padding-top: 10px;
+  }
+  .step-card.expanded .sc-detail { display: block; animation: fadeIn 0.25s ease; }
+
+  /* ── INFO CHIPS ── */
+  .chip {
+    display: inline-block; padding: 3px 12px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 700; margin: 3px 3px 3px 0;
+  }
+  .chip-blue { background: var(--blue-light); color: var(--blue-dark); }
+  .chip-green { background: var(--green-light); color: var(--green-dark); }
+  .chip-red { background: var(--red-light); color: var(--red-dark); }
+  .chip-yellow { background: var(--yellow-light); color: var(--yellow-dark); }
+  .chip-purple { background: var(--purple-light); color: var(--purple-dark); }
+
+  /* ── SCORE BANNER ── */
+  #score-banner {
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+    background: linear-gradient(90deg, #667eea, #f093fb);
+    color: #fff; padding: 10px 20px;
+    font-weight: 800; font-size: 0.88rem;
+    flex-wrap: wrap;
+    position: sticky; top: 140px; z-index: 80;
+    box-shadow: 0 2px 10px rgba(102,126,234,0.3);
+  }
+  #score-banner span { display: flex; align-items: center; gap: 5px; }
+
+  /* ── WHAT TO DO BOX ── */
+  .wtd-box {
+    background: linear-gradient(135deg, var(--green-light), var(--teal-light));
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+  }
+  .wtd-box strong { color: var(--green-dark); display: block; margin-bottom: 6px; font-size: 0.88rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .workflow-timeline { gap: 4px; }
+    .wf-step { min-width: 60px; }
+    .wf-label { font-size: 0.55rem; }
+    .wf-num { width: 34px; height: 34px; font-size: 0.75rem; }
+    .learn-grid { grid-template-columns: 1fr; }
+    #score-banner { top: 120px; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 22px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    border-top: 2px solid var(--border);
+    background: #fff;
+    margin-top: 40px;
+  }
+  footer strong { color: var(--blue-dark); }
+
+  /* ── WELCOME PAGE ── */
+  .welcome-hero {
+    text-align: center;
+    padding: 36px 24px;
+    background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 50%, #FDF2F8 100%);
+    border-radius: 20px;
+    margin-bottom: 28px;
+    border: 2px solid rgba(139,92,246,0.2);
+  }
+  .welcome-hero .emoji-row { font-size: 2.4rem; margin-bottom: 12px; }
+  .welcome-hero h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: var(--blue-dark);
+    margin-bottom: 8px;
+  }
+  .welcome-hero p { color: var(--text-muted); font-size: 0.92rem; max-width: 560px; margin: 0 auto 18px; }
+  .mini-steps {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0;
+  }
+  .mini-step {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: center;
+    min-width: 100px;
+    transition: all 0.2s;
+  }
+  .mini-step:hover { border-color: var(--blue); background: var(--blue-light); }
+  .mini-step .ms-num {
+    display: block;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    color: var(--blue);
+  }
+
+  /* Hover-reveal interactive tutorial */
+  .tutorial-steps { display: flex; flex-direction: column; gap: 12px; margin: 14px 0; }
+  .tut-step {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; transition: all 0.2s;
+  }
+  .tut-step:hover { border-color: var(--purple); background: var(--purple-light); }
+  .tut-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .tut-text strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+  .tut-text p { font-size: 0.82rem; color: var(--text-muted); }
+
+  /* start btn big */
+  .start-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff; border: none; border-radius: 50px;
+    padding: 14px 36px; font-size: 1.05rem; font-weight: 900;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    box-shadow: 0 6px 22px rgba(102,126,234,0.4);
+    transition: all 0.2s;
+  }
+  .start-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(102,126,234,0.5); }
+
+  /* ── REPAIR ACTIVITY ── */
+  .repair-sequence {
+    background: var(--red-light);
+    border: 2px solid var(--red);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .repair-step {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;
+    font-size: 0.85rem; font-weight: 600;
+    position: relative;
+  }
+  .repair-step .rs-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--red); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 900; flex-shrink: 0;
+  }
+  .repair-step.broken { border-color: var(--red); background: var(--red-light); }
+  .repair-step.broken .rs-num { background: var(--orange); }
+  .error-tag {
+    position: absolute; right: 12px;
+    background: var(--red); color: #fff; font-size: 0.68rem;
+    font-weight: 900; padding: 2px 8px; border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── DEEP DIVE STEP ── */
+  .deep-step {
+    background: #fff; border: 2px solid var(--border); border-radius: 16px;
+    overflow: hidden; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+  }
+  .deep-step-header {
+    display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+    cursor: pointer; transition: background 0.18s;
+  }
+  .deep-step-header:hover { background: var(--blue-light); }
+  .ds-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .ds-title { flex: 1; }
+  .ds-title h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 2px; }
+  .ds-title p { font-size: 0.78rem; color: var(--text-muted); }
+  .ds-toggle { font-size: 1.2rem; color: var(--text-muted); transition: transform 0.25s; }
+  .deep-step.open .ds-toggle { transform: rotate(90deg); }
+  .deep-step-body {
+    display: none; padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+  }
+  .deep-step.open .deep-step-body { display: block; animation: fadeIn 0.28s ease; }
+
+  .risk-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px; margin: 10px 0;
+  }
+  .risk-item {
+    border-radius: 10px; padding: 10px 12px; font-size: 0.80rem; font-weight: 700;
+    border: 1.5px solid;
+  }
+  .risk-who { background: #EFF6FF; border-color: var(--blue); color: var(--blue-dark); }
+  .risk-risk { background: #FEF2F2; border-color: var(--red); color: var(--red-dark); }
+  .risk-deny { background: #FFF7ED; border-color: var(--orange); color: #C2410C; }
+
+  /* ── STATUS SECTION ── */
+  .status-card {
+    background: #fff; border-radius: 14px; border: 2px solid var(--border);
+    padding: 16px 18px; margin-bottom: 14px;
+    display: grid; grid-template-columns: 50px 1fr; gap: 14px; align-items: start;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s; cursor: pointer;
+  }
+  .status-card:hover { border-color: var(--purple); transform: translateY(-2px); }
+  .status-icon { font-size: 2rem; text-align: center; }
+  .status-name { font-size: 0.95rem; font-weight: 800; margin-bottom: 3px; }
+  .status-def { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; }
+  .status-action {
+    display: none; font-size: 0.83rem; line-height: 1.6;
+    background: var(--purple-light); border-left: 3px solid var(--purple);
+    padding: 10px 12px; border-radius: 0 8px 8px 0; margin-top: 8px;
+  }
+  .status-card.open .status-action { display: block; animation: fadeIn 0.25s ease; }
+
+  /* Scrolling sub-nav */
+  .sub-tabs {
+    display: flex; overflow-x: auto; gap: 6px; margin-bottom: 20px;
+    padding-bottom: 4px; scrollbar-width: none;
+  }
+  .sub-tabs::-webkit-scrollbar { display: none; }
+  .sub-tab {
+    flex-shrink: 0; padding: 7px 16px; border-radius: 50px;
+    border: 2px solid var(--border); background: #fff; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.80rem;
+    color: var(--text-muted); transition: all 0.18s;
+  }
+  .sub-tab:hover { border-color: var(--blue); color: var(--blue-dark); }
+  .sub-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .sub-panel { display: none; }
+  .sub-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+  /* Score flash animation */
+  @keyframes scoreFlash {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+  }
+  .score-flash { animation: scoreFlash 0.4s ease; }
+
+  /* Answer result banner */
+  .result-banner {
+    text-align: center; padding: 14px; border-radius: 12px;
+    font-weight: 800; font-size: 0.95rem; margin-top: 12px;
+  }
+  .result-correct { background: var(--green-light); color: var(--green-dark); border: 2px solid var(--green); }
+  .result-incorrect { background: var(--red-light); color: var(--red-dark); border: 2px solid var(--red); }
+</style>
+</head>
+<body>
+
+<!-- SITE HEADER -->
+<header id="site-header">
+  <h1>🏥 CBCS Revenue Cycle &amp; Claim Lifecycle Interactive Mastery Lab</h1>
+  <p>Unit 2 &nbsp;|&nbsp; Self-Directed NHA Exam Prep &nbsp;|&nbsp; Part 1 of 2</p>
+  <div id="header-stats">
+    <span class="stat-chip">⭐ Points: <span id="total-pts">0</span></span>
+    <span class="stat-chip">✅ Correct: <span id="correct-count">0</span></span>
+    <span class="stat-chip">🔥 Streak: <span id="streak-count">0</span></span>
+    <span class="stat-chip">📊 Progress: <span id="progress-pct">0</span>%</span>
+  </div>
+</header>
+
+<!-- SCORE BANNER -->
+<div id="score-banner">
+  <span>🏆 Total Points: <strong id="sb-pts">0</strong></span>
+  <span>|</span>
+  <span>✨ Badges Earned: <strong id="sb-badges">0</strong></span>
+  <span>|</span>
+  <span>📚 Tab 1 of 5 (Part 1)</span>
+</div>
+
+<!-- MAIN NAV -->
+<nav id="main-nav">
+  <button class="nav-tab active" onclick="showTab(0)">🏠 Welcome</button>
+  <button class="nav-tab" onclick="showTab(1)">🔄 Big Picture</button>
+  <button class="nav-tab" onclick="showTab(2)">🔧 Sequence Builder</button>
+  <button class="nav-tab" onclick="showTab(3)">🔬 Claim Deep Dive</button>
+  <button class="nav-tab" onclick="showTab(4)">📋 Status &amp; Follow-Up</button>
+  <button class="nav-tab" onclick="showTab(5)" style="opacity:0.5;cursor:default" title="In Part 2">📊 A/R Lab ➜ Pt2</button>
+  <button class="nav-tab" onclick="showTab(5)" style="opacity:0.5;cursor:default" title="In Part 2">🎯 Practice Arena ➜ Pt2</button>
+  <button class="nav-tab" onclick="showTab(5)" style="opacity:0.5;cursor:default" title="In Part 2">⏱ Challenge ➜ Pt2</button>
+  <button class="nav-tab" onclick="showTab(5)" style="opacity:0.5;cursor:default" title="In Part 2">⚡ Rapid Review ➜ Pt2</button>
+</nav>
+
+<!-- CONTENT AREA -->
+<main id="content-area">
+
+<!-- ════════════════════════════════════════════
+     TAB 0: WELCOME
+════════════════════════════════════════════ -->
+<section class="tab-panel active" id="tab-0">
+
+  <div class="welcome-hero">
+    <div class="emoji-row">🎓💡📋✨🏥</div>
+    <h2>Welcome to the CBCS Mastery Lab!</h2>
+    <p>This is your self-directed, interactive prep experience for the <strong>NHA CBCS exam</strong> — Unit 2: Revenue Cycle &amp; Claim Lifecycle. Work at your own pace, earn points, and master both exam logic and real workplace workflow.</p>
+    <button class="start-cta" onclick="showTab(1)">🚀 Start Learning &nbsp;→</button>
+  </div>
+
+  <!-- Orientation Accordion -->
+  <div class="card card-blue">
+    <h3>📋 Orientation — How This Lab Works</h3>
+    <p style="font-size:0.86rem;margin-bottom:12px;">Expand each section to get oriented before you begin.</p>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAcc(this)">
+        🎯 What You Will Learn <span class="acc-icon">▾</span>
+      </div>
+      <div class="accordion-body">
+        <p>This lab covers the complete <strong>Revenue Cycle</strong> from patient registration all the way through collections. You will learn:</p>
+        <ul style="margin:10px 0 0 18px; line-height:1.8; font-size:0.87rem;">
+          <li>The <strong>exact 15-step sequence</strong> of the claim lifecycle</li>
+          <li>What each step means, who handles it, and what can go wrong</li>
+          <li>Claim status types: delinquent, suspended, adjudicated</li>
+          <li>Denial follow-up, appeals, and A/R workflow logic</li>
+          <li>How to think through higher-order NHA exam questions</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAcc(this)">
+        🖱️ What You Need To Do <span class="acc-icon">▾</span>
+      </div>
+      <div class="accordion-body">
+        <ol style="margin:10px 0 0 18px; line-height:1.9; font-size:0.87rem;">
+          <li>Complete tabs <strong>in order</strong> (Welcome → Big Picture → Sequence → Deep Dive → Status)</li>
+          <li>Read the concept snapshots, then <strong>answer every question</strong></li>
+          <li>Do NOT skip to Practice Arena — build your foundation first!</li>
+          <li>Part 2 continues with A/R Lab, Practice Arena, Timed Challenge, and Rapid Review</li>
+          <li>Try to beat your own streak record 🔥</li>
+        </ol>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAcc(this)">
+        ✅ How to Check Yourself <span class="acc-icon">▾</span>
+      </div>
+      <div class="accordion-body">
+        <p style="font-size:0.87rem; line-height:1.7;">After every answer, a <strong style="color:var(--green-dark);">rationale box</strong> will appear. It tells you:</p>
+        <ul style="margin:8px 0 0 18px; font-size:0.86rem; line-height:1.7;">
+          <li>✅ Why the correct answer is right</li>
+          <li>❌ Why the wrong answers are traps</li>
+          <li>🔍 What clue mattered in the question</li>
+          <li>💡 How to think next time</li>
+        </ul>
+        <p style="font-size:0.87rem; margin-top:10px;">Your score and streak are always visible at the top of the screen.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAcc(this)">
+        ⭐ How to Earn Points <span class="acc-icon">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px;">
+          <div style="background:var(--green-light);border-radius:10px;padding:12px;text-align:center;">
+            <div style="font-size:1.4rem;">✅</div>
+            <div style="font-weight:800;color:var(--green-dark);font-size:0.9rem;">+10 pts</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Correct answer</div>
+          </div>
+          <div style="background:var(--blue-light);border-radius:10px;padding:12px;text-align:center;">
+            <div style="font-size:1.4rem;">🔥</div>
+            <div style="font-weight:800;color:var(--blue-dark);font-size:0.9rem;">+5 bonus</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">3-answer streak</div>
+          </div>
+          <div style="background:var(--purple-light);border-radius:10px;padding:12px;text-align:center;">
+            <div style="font-size:1.4rem;">🧠</div>
+            <div style="font-weight:800;color:var(--purple-dark);font-size:0.9rem;">+15 pts</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Higher-order Qs</div>
+          </div>
+          <div style="background:var(--yellow-light);border-radius:10px;padding:12px;text-align:center;">
+            <div style="font-size:1.4rem;">🏅</div>
+            <div style="font-weight:800;color:var(--yellow-dark);font-size:0.9rem;">Badges</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Milestones unlocked</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini Interactive Tutorial -->
+  <div class="card">
+    <h3>🖥️ Mini Site Tutorial</h3>
+    <div class="tutorial-steps">
+      <div class="tut-step">
+        <div class="tut-icon">🖱️</div>
+        <div class="tut-text">
+          <strong>Click answer buttons</strong>
+          <p>Choose your answer — feedback appears instantly with a full rationale.</p>
+        </div>
+      </div>
+      <div class="tut-step">
+        <div class="tut-icon">📖</div>
+        <div class="tut-text">
+          <strong>Expand accordions &amp; step cards</strong>
+          <p>Click cards and headers to reveal concept detail, risk info, and tips.</p>
+        </div>
+      </div>
+      <div class="tut-step">
+        <div class="tut-icon">🖱️</div>
+        <div class="tut-text">
+          <strong>Hover over underlined terms</strong>
+          <p>Any <span class="glossary-term" data-def="Hover glossary: A tooltip like this will pop up!">underlined word</span> has a definition that appears when you hover.</p>
+        </div>
+      </div>
+      <div class="tut-step">
+        <div class="tut-icon">🧩</div>
+        <div class="tut-text">
+          <strong>Drag-and-drop activities</strong>
+          <p>In the Sequence Builder tab, drag step tiles into the correct order.</p>
+        </div>
+      </div>
+      <div class="tut-step">
+        <div class="tut-icon">💚</div>
+        <div class="tut-text">
+          <strong>"Why This Matters" buttons</strong>
+          <p>Click teal buttons to reveal workplace context for every concept.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Badge Gallery -->
+  <div class="card card-yellow">
+    <h3>🏅 Your Badge Collection</h3>
+    <p style="font-size:0.84rem;margin-bottom:12px;">Earn badges as you progress. They start locked — unlock them by scoring points!</p>
+    <div class="badge-grid" id="badge-gallery">
+      <div class="badge" id="badge-starter"><div class="badge-icon">🌱</div><div class="badge-name">Getting Started</div></div>
+      <div class="badge" id="badge-10pts"><div class="badge-icon">⭐</div><div class="badge-name">First 10 Pts</div></div>
+      <div class="badge" id="badge-streak3"><div class="badge-icon">🔥</div><div class="badge-name">3 Streak</div></div>
+      <div class="badge" id="badge-50pts"><div class="badge-icon">💎</div><div class="badge-name">50 Points</div></div>
+      <div class="badge" id="badge-big-picture"><div class="badge-icon">🗺️</div><div class="badge-name">Big Picture</div></div>
+      <div class="badge" id="badge-sequence"><div class="badge-icon">🔗</div><div class="badge-name">Workflow Master</div></div>
+      <div class="badge" id="badge-deep-dive"><div class="badge-icon">🔬</div><div class="badge-name">Claim Expert</div></div>
+      <div class="badge" id="badge-status"><div class="badge-icon">📋</div><div class="badge-name">Status Pro</div></div>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="card">
+    <h3>📊 Overall Lab Progress</h3>
+    <div class="progress-wrap"><div class="progress-fill" id="main-progress" style="width:5%"></div></div>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">Complete each tab to advance your progress bar.</p>
+  </div>
+
+  <div style="text-align:center;margin-top:24px;">
+    <button class="start-cta" onclick="showTab(1)">📖 Begin Tab 2: Revenue Cycle Big Picture →</button>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 1: BIG PICTURE
+════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-1">
+
+  <div class="section-intro">
+    <h2>🔄 The Revenue Cycle — Big Picture</h2>
+    <div class="learn-grid">
+      <div class="learn-item">📘 What You'll Learn<span>What the revenue cycle is and why it matters for the CBCS exam</span></div>
+      <div class="learn-item">🖱️ What To Do<span>Read each snapshot, then click to answer the questions</span></div>
+      <div class="learn-item">✅ How to Check<span>Rationale boxes after every answer</span></div>
+      <div class="learn-item">⭐ Points Here<span>Up to 80 points in this section</span></div>
+    </div>
+  </div>
+
+  <!-- PRIOR KNOWLEDGE ACTIVATION -->
+  <div class="question-block">
+    <span class="q-label q-label-prior">Prior Knowledge Activation</span>
+    <div class="question-text">Before we begin — what do you think "revenue cycle" means in healthcare billing?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('bp-prior','a',this)">A. The insurance company's process for reviewing claims</button>
+      <button class="answer-btn" onclick="answerQ('bp-prior','b',this)">B. The complete process from patient registration through final payment collection</button>
+      <button class="answer-btn" onclick="answerQ('bp-prior','c',this)">C. The process of coding diagnoses using ICD-10-CM only</button>
+      <button class="answer-btn" onclick="answerQ('bp-prior','d',this)">D. The billing department's monthly reconciliation report</button>
+    </div>
+    <div class="rationale-box" id="rat-bp-prior">
+      <div class="r-correct">✅ Correct: B — The complete process from patient registration through final payment collection</div>
+      <p>The revenue cycle is the <strong>full financial workflow</strong> of a healthcare organization — every step from the moment a patient is registered to the moment the account is resolved (paid, denied with appeal, or sent to collections). It is not limited to coding, insurance review, or just billing.</p>
+      <div class="r-wrong">❌ A is wrong: Insurance review is only one step (adjudication) — not the whole cycle.</div>
+      <div class="r-wrong">❌ C is wrong: ICD-10-CM coding is one step in the cycle, not the cycle itself.</div>
+      <div class="r-wrong">❌ D is wrong: Reconciliation is an administrative function, not the definition of the revenue cycle.</div>
+      <div class="r-clue">🔍 Clue: The word "revenue" = money flow. "Cycle" = complete loop from start to finish.</div>
+    </div>
+  </div>
+
+  <!-- CONCEPT SNAPSHOT -->
+  <div class="card card-blue">
+    <h3>💡 Concept Snapshot: What is the Revenue Cycle?</h3>
+    <p style="font-size:0.88rem;line-height:1.7;">
+      The <span class="glossary-term" data-def="Revenue Cycle: The complete financial lifecycle of a patient's healthcare encounter, from registration to final payment resolution.">revenue cycle</span> is the <strong>end-to-end financial process</strong> that a healthcare organization uses to manage all clinical and administrative functions associated with patient care, billing, and payment. The CBCS exam tests this cycle because it governs <em>every dollar that flows into a medical practice</em>.
+    </p>
+    <p style="font-size:0.88rem;line-height:1.7;margin-top:10px;">
+      Billing and coding are <strong>not separate islands</strong> — they are connected steps in one continuous workflow. An error at step 1 (registration) can ripple forward and cause a denial at step 10 (adjudication). The CBCS heavily tests <em>why early errors create late-cycle problems</em>.
+    </p>
+    <button class="wtm-btn" onclick="toggleWTM(this)">💚 Why This Matters for the Exam</button>
+    <div class="wtm-reveal">
+      The NHA CBCS test plan dedicates significant weight to <strong>revenue cycle understanding and regulatory compliance</strong>. Exam questions frequently ask: "Which step comes first?" and "Which early error caused this denial?" Mastering the sequence = points on the exam.
+    </div>
+  </div>
+
+  <!-- INTERACTIVE WORKFLOW OVERVIEW -->
+  <div class="card card-green">
+    <h3>🗺️ The Revenue Cycle Sequence — Hover Each Step</h3>
+    <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:14px;">Hover over any numbered circle for a quick definition.</p>
+    <div class="workflow-timeline">
+      <div class="wf-step"><div class="wf-num">1</div><div class="wf-label">Patient Reg.</div><div class="wf-tooltip">Collecting patient demographics, contact info, and initial insurance data at first contact.</div></div>
+      <div class="wf-step"><div class="wf-num">2</div><div class="wf-label">Demo Capture</div><div class="wf-tooltip">Verifying and entering complete, accurate patient demographic data into the system.</div></div>
+      <div class="wf-step"><div class="wf-num">3</div><div class="wf-label">Guarantor Setup</div><div class="wf-tooltip">Identifying the financially responsible party (may differ from the patient).</div></div>
+      <div class="wf-step"><div class="wf-num">4</div><div class="wf-label">Ins. Verification</div><div class="wf-tooltip">Confirming active coverage, plan type, copays, deductibles, and network status before the visit.</div></div>
+      <div class="wf-step"><div class="wf-num">5</div><div class="wf-label">Authorization</div><div class="wf-tooltip">Obtaining prior approval from the payer for services that require pre-authorization.</div></div>
+    </div>
+    <div class="workflow-timeline" style="margin-top:10px;">
+      <div class="wf-step"><div class="wf-num">6</div><div class="wf-label">Charge Capture</div><div class="wf-tooltip">Recording all services and supplies provided during the encounter for billing.</div></div>
+      <div class="wf-step"><div class="wf-num">7</div><div class="wf-label">Coding</div><div class="wf-tooltip">Translating clinical documentation into ICD-10-CM, CPT, and HCPCS codes.</div></div>
+      <div class="wf-step"><div class="wf-num">8</div><div class="wf-label">Claim Submission</div><div class="wf-tooltip">Sending the completed claim (CMS-1500 or UB-04) to the payer, often via clearinghouse.</div></div>
+      <div class="wf-step"><div class="wf-num">9</div><div class="wf-label">CH Edits</div><div class="wf-tooltip">Clearinghouse checks the claim for format errors before forwarding to the payer.</div></div>
+      <div class="wf-step"><div class="wf-num">10</div><div class="wf-label">Adjudication</div><div class="wf-tooltip">Payer reviews the claim for coverage, medical necessity, and payment calculation.</div></div>
+    </div>
+    <div class="workflow-timeline" style="margin-top:10px;">
+      <div class="wf-step"><div class="wf-num">11</div><div class="wf-label">ERA/EOB</div><div class="wf-tooltip">Payer sends back an Electronic Remittance Advice (ERA) or Explanation of Benefits (EOB) showing payment decisions.</div></div>
+      <div class="wf-step"><div class="wf-num">12</div><div class="wf-label">Pmt Posting</div><div class="wf-tooltip">Recording the payer payment into the billing system and calculating patient balance.</div></div>
+      <div class="wf-step"><div class="wf-num">13</div><div class="wf-label">Denial F/U</div><div class="wf-tooltip">Identifying denied claims, determining root cause, and taking corrective action.</div></div>
+      <div class="wf-step"><div class="wf-num">14</div><div class="wf-label">Appeals</div><div class="wf-tooltip">Formally contesting a denial with the payer using supporting documentation.</div></div>
+      <div class="wf-step"><div class="wf-num">15</div><div class="wf-label">Collections</div><div class="wf-tooltip">Pursuing remaining patient balance through statements, calls, or external collection agencies.</div></div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS SECTION -->
+  <div class="card card-yellow">
+    <h3>⚠️ Why Early Errors Matter — Concept Check</h3>
+    <p style="font-size:0.86rem;margin-bottom:4px;">The CBCS exam loves "cause and effect" questions across the revenue cycle.</p>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-block">
+    <span class="q-label q-label-under">Understanding</span>
+    <div class="question-text">Why does insurance verification (Step 4) occur <em>before</em> charge capture and coding (Steps 6–7)?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('bp-q2','a',this)">A. To give the coder time to review the patient's history</button>
+      <button class="answer-btn" onclick="answerQ('bp-q2','b',this)">B. Because adjudication cannot begin without a verified code set</button>
+      <button class="answer-btn" onclick="answerQ('bp-q2','c',this)">C. So the practice knows what is covered and whether authorization is needed before services are rendered</button>
+      <button class="answer-btn" onclick="answerQ('bp-q2','d',this)">D. Because the clearinghouse requires demographic data before accepting codes</button>
+    </div>
+    <div class="rationale-box" id="rat-bp-q2">
+      <div class="r-correct">✅ Correct: C</div>
+      <p>Insurance verification happens <strong>before the visit</strong> so the provider knows: Is the patient's plan active? What services are covered? Is prior authorization required? Doing this early prevents rendering uncovered services and reduces denials at the back end.</p>
+      <div class="r-wrong">❌ A: Coder review timing is not why verification happens early.</div>
+      <div class="r-wrong">❌ B: Adjudication uses clinical codes — verification does not produce codes.</div>
+      <div class="r-wrong">❌ D: Clearinghouses use demographic data, but that is not the reason verification precedes coding.</div>
+      <div class="r-clue">🔍 Clue: Think front-end → back-end. Front-end errors = back-end denials.</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-block">
+    <span class="q-label q-label-apply">Application</span>
+    <div class="question-text">A claim was denied because the patient's date of birth was entered incorrectly. At which revenue cycle step did the error <strong>most likely</strong> originate?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('bp-q3','a',this)">A. Charge capture</button>
+      <button class="answer-btn" onclick="answerQ('bp-q3','b',this)">B. Clearinghouse edits</button>
+      <button class="answer-btn" onclick="answerQ('bp-q3','c',this)">C. Demographic capture</button>
+      <button class="answer-btn" onclick="answerQ('bp-q3','d',this)">D. Adjudication</button>
+    </div>
+    <div class="rationale-box" id="rat-bp-q3">
+      <div class="r-correct">✅ Correct: C — Demographic Capture (Step 2)</div>
+      <p>Date of birth is a demographic data element. It is collected and entered during <strong>demographic capture</strong> early in the revenue cycle. An error here travels with the claim all the way through and causes a denial at adjudication.</p>
+      <div class="r-wrong">❌ A: Charge capture records services rendered — not patient demographics.</div>
+      <div class="r-wrong">❌ B: Clearinghouse edits check format, but the error originated upstream.</div>
+      <div class="r-wrong">❌ D: Adjudication is where the denial surfaces — not where the error was made.</div>
+      <div class="r-trap">🪤 Exam Trap: Students often pick adjudication because "that's when it was denied." But the question asks where the error ORIGINATED — always trace back to the source step.</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-block">
+    <span class="q-label q-label-analyze">Analysis</span>
+    <div class="question-text">Which of the following best explains why coding (Step 7) cannot occur before charge capture (Step 6)?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('bp-q4','a',this)">A. Coders must wait for ERA/EOB before assigning diagnosis codes</button>
+      <button class="answer-btn" onclick="answerQ('bp-q4','b',this)">B. Coding translates documented services into codes — without captured charges, there is nothing to code</button>
+      <button class="answer-btn" onclick="answerQ('bp-q4','c',this)">C. Authorization is required before a coder can assign CPT codes</button>
+      <button class="answer-btn" onclick="answerQ('bp-q4','d',this)">D. Clearinghouse rules prevent coding before charge capture is submitted</button>
+    </div>
+    <div class="rationale-box" id="rat-bp-q4">
+      <div class="r-correct">✅ Correct: B</div>
+      <p><strong>Charge capture documents what happened</strong> during the encounter. Coding then <em>translates</em> that documentation into standardized codes. You cannot code a service that has not yet been captured/documented. This is a fundamental workflow dependency.</p>
+      <div class="r-wrong">❌ A: ERA/EOB comes after claim submission — not before coding.</div>
+      <div class="r-wrong">❌ C: Authorization is obtained before the visit; it doesn't govern when coding happens.</div>
+      <div class="r-wrong">❌ D: Clearinghouses receive the claim after coding — they don't control the coding process.</div>
+      <div class="r-clue">🔍 Clue: Think of the sequence as a dependency chain. Each step feeds the next.</div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-block">
+    <span class="q-label q-label-workflow">Workflow Logic</span>
+    <div class="question-text">A patient presents for an MRI. The registration team skips insurance verification. What is the <strong>most likely downstream consequence</strong>?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('bp-q5','a',this)">A. The coder will assign the wrong CPT code</button>
+      <button class="answer-btn" onclick="answerQ('bp-q5','b',this)">B. The claim may be denied for lack of authorization or non-covered services</button>
+      <button class="answer-btn" onclick="answerQ('bp-q5','c',this)">C. The clearinghouse will reject the claim immediately</button>
+      <button class="answer-btn" onclick="answerQ('bp-q5','d',this)">D. Payment posting will be delayed by 24 hours</button>
+    </div>
+    <div class="rationale-box" id="rat-bp-q5">
+      <div class="r-correct">✅ Correct: B</div>
+      <p>Skipping insurance verification means the team doesn't know: (1) if the MRI is covered, (2) if prior authorization was required, (3) if the patient is in-network. Any of these gaps can result in a denial at adjudication — the most likely consequence is a <strong>denial for no authorization or non-covered service</strong>.</p>
+      <div class="r-wrong">❌ A: Verification skipping doesn't cause coding errors directly.</div>
+      <div class="r-wrong">❌ C: Clearinghouse rejects are for format errors, not missing authorization.</div>
+      <div class="r-wrong">❌ D: A 24-hour delay is not a defined consequence of skipped verification.</div>
+      <div class="r-trap">🪤 Exam Trap: Don't confuse clearinghouse rejections (format issues) with payer denials (coverage/authorization issues). These are different!</div>
+    </div>
+  </div>
+
+  <!-- Q6 Higher Order -->
+  <div class="question-block">
+    <span class="q-label q-label-higher">Higher-Order Reasoning</span>
+    <div class="question-text">A billing manager notices that 40% of claims are being denied for eligibility errors. Based on revenue cycle logic, which intervention would be <strong>most effective</strong> at reducing these denials?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('bp-q6','a',this)">A. Require coders to double-check all eligibility before submitting to the clearinghouse</button>
+      <button class="answer-btn" onclick="answerQ('bp-q6','b',this)">B. Implement a real-time insurance eligibility verification process at registration, prior to the visit</button>
+      <button class="answer-btn" onclick="answerQ('bp-q6','c',this)">C. Improve denial follow-up processes so that denials are worked faster</button>
+      <button class="answer-btn" onclick="answerQ('bp-q6','d',this)">D. Train A/R staff to catch eligibility errors during payment posting</button>
+    </div>
+    <div class="rationale-box" id="rat-bp-q6">
+      <div class="r-correct">✅ Correct: B — Fix the problem at the source (front-end)</div>
+      <p>Eligibility errors originate at <strong>Step 4 — Insurance Verification</strong>. The most effective intervention is to solve the problem where it begins — real-time eligibility verification before the visit. This prevents the denial from occurring at all, which is always better than trying to fix it after the fact.</p>
+      <div class="r-wrong">❌ A: Coders are not eligibility specialists; this adds work at the wrong step.</div>
+      <div class="r-wrong">❌ C: Faster denial follow-up reduces harm but doesn't prevent the denials from occurring.</div>
+      <div class="r-wrong">❌ D: Catching errors at payment posting is far too late — the claim has already been denied.</div>
+      <div class="r-clue">🔍 Key CBCS principle: <strong>Front-end prevention is always better than back-end correction.</strong> This is a foundational revenue cycle management concept.</div>
+    </div>
+  </div>
+
+  <div class="wtd-box">
+    <strong>✅ Section Complete!</strong>
+    You now understand the revenue cycle's purpose, sequence dependency, and why front-end errors matter. Click "Workflow Sequence Builder" to continue.
+  </div>
+  <div style="text-align:center;margin-top:14px;">
+    <button class="btn btn-blue" onclick="showTab(2);earnBadge('badge-big-picture')">Next: Workflow Sequence Builder →</button>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 2: SEQUENCE BUILDER
+════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-2">
+
+  <div class="section-intro">
+    <h2>🔧 Workflow Sequence Builder</h2>
+    <div class="learn-grid">
+      <div class="learn-item">📘 What You'll Learn<span>The exact 15-step claim lifecycle in precise order</span></div>
+      <div class="learn-item">🖱️ What To Do<span>Drag steps, answer "what comes next?" questions, repair broken sequences</span></div>
+      <div class="learn-item">✅ How to Check<span>Check your drag order, then read rationale for every question</span></div>
+      <div class="learn-item">⭐ Points Here<span>Up to 120 points in this section</span></div>
+    </div>
+  </div>
+
+  <!-- DRAG & DROP -->
+  <div class="card card-green">
+    <h3>🧩 Activity 1: Arrange the Revenue Cycle Steps</h3>
+    <p style="font-size:0.85rem;margin-bottom:12px;">Drag tiles from the pool into the numbered slots in the correct order. Then click <strong>Check My Order</strong>.</p>
+    <div id="drag-container">
+      <p style="font-size:0.78rem;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">📦 STEP POOL (drag from here):</p>
+      <div class="drag-pool" id="drag-pool"></div>
+      <p style="font-size:0.78rem;font-weight:700;color:var(--green-dark);margin-bottom:6px;">📋 DROP ZONE (arrange in order 1–15):</p>
+      <div class="drag-target" id="drag-target"></div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn btn-green btn-sm" onclick="checkDragOrder()">✅ Check My Order</button>
+        <button class="btn btn-outline btn-sm" onclick="resetDrag()">🔄 Reset</button>
+        <button class="btn btn-orange btn-sm" onclick="showCorrectOrder()">💡 Show Answer</button>
+      </div>
+      <div id="drag-result" style="margin-top:12px;display:none;"></div>
+    </div>
+  </div>
+
+  <!-- WHAT COMES NEXT QUESTIONS -->
+  <div class="card card-blue">
+    <h3>🤔 Activity 2: "What Comes Next?"</h3>
+    <p style="font-size:0.84rem;margin-bottom:4px;">These questions test your knowledge of step order — a frequent CBCS question pattern.</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="question-block">
+    <span class="q-label q-label-workflow">Workflow Logic</span>
+    <div class="question-text">A patient has been registered and their demographic information has been entered correctly. The <strong>next immediate step</strong> in the revenue cycle is:</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('seq-q1','a',this)">A. Charge capture</button>
+      <button class="answer-btn" onclick="answerQ('seq-q1','b',this)">B. Insurance verification</button>
+      <button class="answer-btn" onclick="answerQ('seq-q1','c',this)">C. Guarantor setup</button>
+      <button class="answer-btn" onclick="answerQ('seq-q1','d',this)">D. Coding</button>
+    </div>
+    <div class="rationale-box" id="rat-seq-q1">
+      <div class="r-correct">✅ Correct: C — Guarantor Setup (Step 3)</div>
+      <p>After patient registration (Step 1) and demographic capture (Step 2), the next step is <strong>guarantor setup</strong> — identifying who is financially responsible for the account. This must be established before insurance can be verified, because guarantor info determines which payer to verify with.</p>
+      <div class="r-wrong">❌ A: Charge capture is Step 6 — several steps later.</div>
+      <div class="r-wrong">❌ B: Insurance verification is Step 4 — one step after guarantor setup, not immediately after demographics.</div>
+      <div class="r-wrong">❌ D: Coding is Step 7 — occurs much later after charges are captured.</div>
+      <div class="r-clue">🔍 Exact sequence: Registration → Demographics → Guarantor → Insurance Verification</div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-block">
+    <span class="q-label q-label-workflow">Workflow Logic</span>
+    <div class="question-text">Insurance has been verified and authorization has been obtained for the patient's procedure. The encounter is complete. What is the <strong>next step</strong>?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('seq-q2','a',this)">A. Coding</button>
+      <button class="answer-btn" onclick="answerQ('seq-q2','b',this)">B. Claim submission</button>
+      <button class="answer-btn" onclick="answerQ('seq-q2','c',this)">C. Charge capture</button>
+      <button class="answer-btn" onclick="answerQ('seq-q2','d',this)">D. Payment posting</button>
+    </div>
+    <div class="rationale-box" id="rat-seq-q2">
+      <div class="r-correct">✅ Correct: C — Charge Capture (Step 6)</div>
+      <p>After authorization (Step 5) and after the encounter is complete, the next step is <strong>charge capture</strong> — documenting all services and supplies provided during the visit. You must capture charges before you can code them.</p>
+      <div class="r-wrong">❌ A: Coding (Step 7) comes after charge capture — you need the charges to code.</div>
+      <div class="r-wrong">❌ B: Claim submission (Step 8) comes after coding.</div>
+      <div class="r-wrong">❌ D: Payment posting (Step 12) comes much later after adjudication.</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-block">
+    <span class="q-label q-label-apply">Application</span>
+    <div class="question-text">Charges have been captured and codes assigned. The claim has been prepared. What is the correct <strong>next sequence</strong>?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('seq-q3','a',this)">A. Adjudication → Claim submission → Clearinghouse edits</button>
+      <button class="answer-btn" onclick="answerQ('seq-q3','b',this)">B. Claim submission → Clearinghouse edits → Adjudication</button>
+      <button class="answer-btn" onclick="answerQ('seq-q3','c',this)">C. Clearinghouse edits → Claim submission → Adjudication</button>
+      <button class="answer-btn" onclick="answerQ('seq-q3','d',this)">D. Claim submission → Adjudication → Clearinghouse edits</button>
+    </div>
+    <div class="rationale-box" id="rat-seq-q3">
+      <div class="r-correct">✅ Correct: B — Claim submission → Clearinghouse edits → Adjudication</div>
+      <p>After coding, the claim is <strong>submitted</strong> (Step 8) — typically through a clearinghouse. The clearinghouse then performs <strong>edits</strong> (Step 9) to check for format errors before forwarding to the payer. The payer then performs <strong>adjudication</strong> (Step 10).</p>
+      <div class="r-wrong">❌ A: Adjudication first is wrong — the payer doesn't see the claim until after clearinghouse edits.</div>
+      <div class="r-wrong">❌ C: Clearinghouse edits first is wrong — the claim must be submitted before it can be edited.</div>
+      <div class="r-wrong">❌ D: Clearinghouse edits after adjudication is completely backwards.</div>
+      <div class="r-trap">🪤 Exam Trap: Many students mix up clearinghouse rejection (format error, returned before payer) vs. payer denial (coverage issue, after adjudication). Order matters on the exam!</div>
+    </div>
+  </div>
+
+  <!-- WHICH STEP WAS SKIPPED -->
+  <div class="card card-red">
+    <h3>🔍 Activity 3: "Which Step Was Skipped?"</h3>
+    <p style="font-size:0.84rem;margin-bottom:4px;">These are one of the most common NHA exam question patterns. Identify the missing step.</p>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-block">
+    <span class="q-label q-label-analyze">Analysis — Skipped Step</span>
+    <div class="question-text">Review this claim workflow: Patient registered → Demographics captured → Insurance verified → Charge capture → Coding → Claim submitted. What step was <strong>skipped</strong>?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('seq-q4','a',this)">A. Guarantor setup</button>
+      <button class="answer-btn" onclick="answerQ('seq-q4','b',this)">B. Authorization</button>
+      <button class="answer-btn" onclick="answerQ('seq-q4','c',this)">C. Clearinghouse edits</button>
+      <button class="answer-btn" onclick="answerQ('seq-q4','d',this)">D. Both A and B</button>
+    </div>
+    <div class="rationale-box" id="rat-seq-q4">
+      <div class="r-correct">✅ Correct: D — Both Guarantor Setup (Step 3) AND Authorization (Step 5) were skipped</div>
+      <p>The sequence shown jumped from insurance verification directly to charge capture, skipping: (1) <strong>Guarantor Setup</strong> between demographics and verification, and (2) <strong>Authorization</strong> between verification and charge capture.</p>
+      <div class="r-wrong">❌ A: Guarantor setup alone — only catches one missing step.</div>
+      <div class="r-wrong">❌ B: Authorization alone — only catches one missing step.</div>
+      <div class="r-wrong">❌ C: Clearinghouse edits — this is a back-end step, not one that was skipped here.</div>
+      <div class="r-clue">🔍 Strategy: Write out the full 15-step sequence and compare it to what the question shows. Both gaps will be visible.</div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-block">
+    <span class="q-label q-label-analyze">Analysis — Skipped Step</span>
+    <div class="question-text">A claim was denied because it went directly from adjudication to denial follow-up without an important step in between. Which step was most likely <strong>skipped</strong>?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('seq-q5','a',this)">A. Charge capture</button>
+      <button class="answer-btn" onclick="answerQ('seq-q5','b',this)">B. ERA/EOB review and payment posting</button>
+      <button class="answer-btn" onclick="answerQ('seq-q5','c',this)">C. Insurance verification</button>
+      <button class="answer-btn" onclick="answerQ('seq-q5','d',this)">D. Clearinghouse edits</button>
+    </div>
+    <div class="rationale-box" id="rat-seq-q5">
+      <div class="r-correct">✅ Correct: B — ERA/EOB review and Payment Posting (Steps 11–12)</div>
+      <p>After adjudication (Step 10), the payer sends an <strong>ERA or EOB</strong> (Step 11). This document must be reviewed and then payment must be <strong>posted</strong> (Step 12) before working denials. Skipping these steps means the A/R team doesn't have the official payment decision documented before pursuing denial follow-up.</p>
+      <div class="r-wrong">❌ A: Charge capture is a front-end step — already completed before the claim was submitted.</div>
+      <div class="r-wrong">❌ C: Insurance verification is a pre-visit step.</div>
+      <div class="r-wrong">❌ D: Clearinghouse edits happen before adjudication, not after.</div>
+    </div>
+  </div>
+
+  <!-- REPAIR ACTIVITY -->
+  <div class="card card-orange">
+    <h3>🔧 Activity 4: Repair the Broken Sequence</h3>
+    <p style="font-size:0.84rem;margin-bottom:14px;">This workflow has errors. Identify <strong>what is out of order</strong>.</p>
+
+    <div class="repair-sequence">
+      <p style="font-size:0.8rem;font-weight:800;color:var(--red-dark);margin-bottom:10px;">⚠️ BROKEN WORKFLOW — Find the errors:</p>
+      <div class="repair-step"><div class="rs-num">1</div> Patient Registration ✓</div>
+      <div class="repair-step"><div class="rs-num">2</div> Demographic Capture ✓</div>
+      <div class="repair-step broken"><div class="rs-num">3</div> <strong>Coding</strong> <span class="error-tag">ERROR?</span></div>
+      <div class="repair-step"><div class="rs-num">4</div> Insurance Verification ✓</div>
+      <div class="repair-step broken"><div class="rs-num">5</div> <strong>Claim Submission</strong> <span class="error-tag">ERROR?</span></div>
+      <div class="repair-step"><div class="rs-num">6</div> Authorization ✓</div>
+      <div class="repair-step"><div class="rs-num">7</div> Charge Capture ✓</div>
+    </div>
+  </div>
+
+  <!-- Q6 - Repair -->
+  <div class="question-block">
+    <span class="q-label q-label-higher">Higher-Order Reasoning</span>
+    <div class="question-text">In the broken workflow above, which TWO corrections would restore the proper sequence?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('seq-q6','a',this)">A. Move Coding to step 5 and delete Claim Submission</button>
+      <button class="answer-btn" onclick="answerQ('seq-q6','b',this)">B. Move Guarantor Setup to step 3; Coding belongs after Charge Capture (step 7)</button>
+      <button class="answer-btn" onclick="answerQ('seq-q6','c',this)">C. Move Insurance Verification to step 3; Claim Submission belongs after Charge Capture</button>
+      <button class="answer-btn" onclick="answerQ('seq-q6','d',this)">D. Remove Authorization and move Coding to position 3</button>
+    </div>
+    <div class="rationale-box" id="rat-seq-q6">
+      <div class="r-correct">✅ Correct: B</div>
+      <p>The broken workflow is missing <strong>Guarantor Setup</strong> (should be Step 3, between demographics and insurance verification). Coding was placed at Step 3 — it belongs after Charge Capture (Step 7 in this list, which correctly shows the encounter-based steps). The claim submission showing up at Step 5 — before authorization and charge capture — is also out of order.</p>
+      <div class="r-clue">🔍 Key Logic: You can only code after charges are captured. Guarantor setup always comes between demographics and insurance verification.</div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-block">
+    <span class="q-label q-label-higher">Higher-Order Reasoning</span>
+    <div class="question-text">A new billing specialist argues: "We should code first, then capture charges — it's faster." Why is this <strong>clinically and operationally incorrect</strong>?</div>
+    <div class="answer-options">
+      <button class="answer-btn" onclick="answerQ('seq-q7','a',this)">A. Coding guidelines require charge capture first as a HIPAA mandate</button>
+      <button class="answer-btn" onclick="answerQ('seq-q7','b',this)">B. Codes can only be assigned based on documented services — coding before charge capture has nothing to translate</button>
+      <button class="answer-btn" onclick="answerQ('seq-q7','c',this)">C. Clearinghouses will reject any claim coded before charges are captured</button>
+      <button class="answer-btn" onclick="answerQ('seq-q7','d',this)">D. Payer contracts require charges to be captured within 24 hours of coding</button>
+    </div>
+    <div class="rationale-box" id="rat-seq-q7">
+      <div class="r-correct">✅ Correct: B</div>
+      <p>Coding is the translation of clinical documentation into standardized codes. <strong>Without captured charges and clinical documentation, there is nothing for the coder to work with.</strong> Coding before documentation would mean assigning codes to unknown or assumed services — which is both operationally impossible and a compliance violation.</p>
+      <div class="r-wrong">❌ A: HIPAA doesn't mandate the exact internal order of charge capture vs. coding — this is incorrect framing.</div>
+      <div class="r-wrong">❌ C: Clearinghouses check claim format, not the internal order of charge capture vs. coding.</div>
+      <div class="r-wrong">❌ D: This is a fabricated rule — payer contracts do not contain such a requirement.</div>
+      <div class="r-trap">🪤 Exam Trap: When options cite specific mandates (HIPAA, payer contracts), check if the rule actually exists before selecting it.</div>
+    </div>
+  </div>
+
+  <div class="wtd-box">
+    <strong>✅ Sequence Builder Complete!</strong>
+    You now know the exact 15-step sequence and can identify missing or misplaced steps. Move to Claim Deep Dive to master what happens at each step.
+  </div>
+  <div style="text-align:center;margin-top:14px;">
+    <button class="btn btn-purple" onclick="showTab(3);earnBadge('badge-sequence')">Next: Claim Lifecycle Deep Dive →</button>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 3: CLAIM LIFECYCLE DEEP DIVE
+════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-3">
+
+  <div class="section-intro">
+    <h2>🔬 Claim Lifecycle Deep Dive</h2>
+    <div class="learn-grid">
+      <div class="learn-item">📘 What You'll Learn<span>Detailed knowledge of each step: risks, roles, and denial causes</span></div>
+      <div class="learn-item">🖱️ What To Do<span>Click each step card to expand, then answer the concept checks</span></div>
+      <div class="learn-item">✅ How to Check<span>Rationale boxes explain correct answers and exam traps</span></div>
+      <div class="learn-item">⭐ Points Here<span>Up to 150 points in this section</span></div>
+    </div>
+  </div>
+
+  <div class="sub-tabs" id="deep-sub-tabs">
+    <button class="sub-tab active" onclick="showSubTab('deep',0,this)">Steps 1–5</button>
+    <button class="sub-tab" onclick="showSubTab('deep',1,this)">Steps 6–10</button>
+    <button class="sub-tab" onclick="showSubTab('deep',2,this)">Steps 11–15</button>
+    <button class="sub-tab" onclick="showSubTab('deep',3,this)">Questions</button>
+  </div>
+
+  <!-- SUB 0: Steps 1-5 -->
+  <div class="sub-panel active" id="deep-sub-0">
+
+    <div class="deep-step" id="ds1">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#DBEAFE;">🏥</div>
+        <div class="ds-title"><h4>Step 1: Patient Registration</h4><p>The first touchpoint in the entire revenue cycle</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;"><span class="glossary-term" data-def="Patient Registration: Collecting identifying and contact information from a new or returning patient at first contact.">Patient registration</span> is the process of collecting the patient's identifying information, including full legal name, date of birth, address, Social Security Number (when applicable), emergency contact, and initial insurance information. This is the <strong>entry point</strong> of the revenue cycle.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Front desk / registration staff</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Operational Risk</strong><br>Inaccurate or incomplete data at intake</div>
+          <div class="risk-item risk-deny">🚫 <strong>Denial Risk</strong><br>Wrong patient info → eligibility denial at adjudication</div>
+        </div>
+        <div class="trap-alert"><div class="trap-icon">⚠️</div><div><strong>Exam Trap:</strong><p>Registration and demographic capture are listed as separate steps. Registration = initial contact and intake. Demographic capture = verifying and entering complete data into the system.</p></div></div>
+      </div>
+    </div>
+
+    <div class="deep-step" id="ds2">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#D1FAE5;">📝</div>
+        <div class="ds-title"><h4>Step 2: Demographic Capture</h4><p>Accuracy of patient data determines claim success</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;"><span class="glossary-term" data-def="Demographic Capture: The process of verifying and accurately entering all patient-identifying data into the practice management system.">Demographic capture</span> ensures that <strong>all patient data fields</strong> in the practice management or EHR system are complete and accurate. This includes: DOB, address, phone, insurance ID numbers, group numbers, and subscriber information. Every data point entered here will appear on the claim form.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Registration / front desk staff</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Transposed digits, misspellings, outdated address</div>
+          <div class="risk-item risk-deny">🚫 <strong>Denial Risk</strong><br>"Patient not found" or eligibility mismatch denials</div>
+        </div>
+        <button class="wtm-btn" onclick="toggleWTM(this)">💚 Why This Matters on the Exam</button>
+        <div class="wtm-reveal">Demographic errors are a top cause of clean claim failures. The CBCS exam frequently presents scenarios where a denial traces back to a demographic data error at registration.</div>
+      </div>
+    </div>
+
+    <div class="deep-step" id="ds3">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#FEF3C7;">💼</div>
+        <div class="ds-title"><h4>Step 3: Guarantor Setup</h4><p>Who is financially responsible?</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;">The <span class="glossary-term" data-def="Guarantor: The person financially responsible for the patient's account. May be the patient, a parent, or another responsible party.">guarantor</span> is the individual who is legally and financially responsible for the account. The guarantor may be the patient themselves, a parent (for a minor), a spouse, or another responsible party. Guarantor setup assigns the correct financial responsibility within the billing system.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Registration / billing intake staff</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Wrong guarantor = statements sent to wrong person</div>
+          <div class="risk-item risk-deny">🚫 <strong>Denial Risk</strong><br>Incorrect subscriber → eligibility denial or wrong payer billed</div>
+        </div>
+        <div class="trap-alert"><div class="trap-icon">⚠️</div><div><strong>Common Confusion:</strong><p>The guarantor is NOT always the patient. A child's guarantor is a parent. The subscriber on an insurance policy may also differ from the patient (e.g., a parent is the subscriber, the child is the patient).</p></div></div>
+      </div>
+    </div>
+
+    <div class="deep-step" id="ds4">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#EDE9FE;">🔍</div>
+        <div class="ds-title"><h4>Step 4: Insurance Verification</h4><p>The most critical front-end revenue cycle step</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;"><span class="glossary-term" data-def="Insurance Verification: Confirming the patient's insurance coverage is active, the provider is in-network, and what the patient's plan covers before services are rendered.">Insurance verification</span> confirms: (1) active coverage, (2) plan type and network status, (3) copay, deductible, and coinsurance amounts, (4) whether prior authorization is required, and (5) coordination of benefits if multiple payers are involved. This step <strong>prevents the majority of avoidable denials</strong>.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Insurance verification specialist / front desk</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Lapsed policy, wrong plan on file, out-of-network provider</div>
+          <div class="risk-item risk-deny">🚫 <strong>Denial Risk</strong><br>Non-covered services, out-of-network, no auth obtained</div>
+        </div>
+        <button class="wtm-btn" onclick="toggleWTM(this)">💚 Why Verification Matters</button>
+        <div class="wtm-reveal">The NHA CBCS exam heavily tests insurance verification because it is the primary prevention tool against denials. A key principle: <strong>verify before every visit</strong>, even for established patients — coverage can change monthly.</div>
+      </div>
+    </div>
+
+    <div class="deep-step" id="ds5">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#FCE7F3;">📋</div>
+        <div class="ds-title"><h4>Step 5: Authorization</h4><p>Getting payer approval before services are rendered</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;"><span class="glossary-term" data-def="Prior Authorization (Pre-Auth): A payer's advance approval that a service is medically necessary and will be covered, required before certain procedures or referrals.">Prior authorization</span> (also called pre-auth or precertification) is the process of obtaining the payer's advance approval before providing specific services. Not all services require authorization — it is specific to each payer and plan. Once granted, the authorization number must be documented and included on the claim.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Authorization coordinator / billing team</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Services rendered before auth obtained or auth expired</div>
+          <div class="risk-item risk-deny">🚫 <strong>Denial Risk</strong><br>"No prior authorization on file" — a very common denial reason</div>
+        </div>
+        <div class="trap-alert"><div class="trap-icon">⚠️</div><div><strong>Exam Trap:</strong><p>Authorization is not the same as a referral. A <strong>referral</strong> is a provider-to-provider recommendation. An <strong>authorization</strong> is a payer's approval for a service. Both may be needed, but they are different documents.</p></div></div>
+      </div>
+    </div>
+
+    <!-- CONCEPT CHECK Q for steps 1-5 -->
+    <div class="question-block">
+      <span class="q-label q-label-apply">Application</span>
+      <div class="question-text">A 10-year-old patient comes in for an X-ray. The parents' insurance information is entered as the patient's own. At which step did the error occur, and what is the most likely consequence?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('dd-q1','a',this)">A. Step 1 (Registration) — The claim will be submitted to the wrong facility</button>
+        <button class="answer-btn" onclick="answerQ('dd-q1','b',this)">B. Step 3 (Guarantor Setup) — The wrong subscriber data will cause an eligibility denial</button>
+        <button class="answer-btn" onclick="answerQ('dd-q1','c',this)">C. Step 5 (Authorization) — The X-ray will be denied for lack of pre-auth</button>
+        <button class="answer-btn" onclick="answerQ('dd-q1','d',this)">D. Step 2 (Demographic Capture) — The coder will assign the wrong procedure code</button>
+      </div>
+      <div class="rationale-box" id="rat-dd-q1">
+        <div class="r-correct">✅ Correct: B — Guarantor/insurance setup error → eligibility denial</div>
+        <p>When a child is the patient, the <strong>parents are the guarantors and subscribers</strong>. If the parents' info is entered as though they are the patient, the insurance claim will show the wrong subscriber — triggering an eligibility mismatch denial when the payer checks the subscriber ID against their records.</p>
+        <div class="r-wrong">❌ A: Registration errors affect patient identification, not facility routing.</div>
+        <div class="r-wrong">❌ C: Authorization relates to service pre-approval, not subscriber identity.</div>
+        <div class="r-wrong">❌ D: Demographic capture errors affect patient-identifying data, not procedure code assignment.</div>
+        <div class="r-clue">🔍 Key: For a minor, always distinguish between patient (child) and subscriber/guarantor (parent).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUB 1: Steps 6-10 -->
+  <div class="sub-panel" id="deep-sub-1">
+
+    <div class="deep-step">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#FFF7ED;">💊</div>
+        <div class="ds-title"><h4>Step 6: Charge Capture</h4><p>Recording what happened during the encounter</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;"><span class="glossary-term" data-def="Charge Capture: The process of recording all billable services, procedures, supplies, and encounters from the clinical visit for billing purposes.">Charge capture</span> is the process of documenting all billable services provided during the encounter — including procedures, labs, supplies, injections, and visit level. This information comes from clinical documentation (provider notes, orders, procedure records). Charge capture must be complete and accurate, as any service missed here cannot be billed.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Clinical staff + billing/charge entry team</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Missed charges = lost revenue; duplicate charges = overbilling</div>
+          <div class="risk-item risk-deny">🚫 <strong>Risk</strong><br>Incomplete documentation leads to claim denial for lack of medical necessity</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deep-step">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#ECFDF5;">🔢</div>
+        <div class="ds-title"><h4>Step 7: Coding</h4><p>Translating clinical documentation into standardized codes</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;"><span class="glossary-term" data-def="Medical Coding: Translating diagnoses, procedures, and services into standardized codes (ICD-10-CM, CPT, HCPCS) for billing purposes.">Medical coding</span> converts clinical documentation into standardized code sets: <strong>ICD-10-CM</strong> (diagnoses), <strong>CPT</strong> (procedures and professional services), and <strong>HCPCS Level II</strong> (supplies, equipment, drugs). Accurate coding determines whether the claim will be paid. As of September 2024, the CBCS exam provides all necessary coding information within each question — candidates no longer bring manuals.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Certified medical coder / CBCS specialist</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Wrong codes = medical necessity denial or underpayment</div>
+          <div class="risk-item risk-deny">🚫 <strong>Denial Risk</strong><br>Diagnosis does not support procedure (lack of medical necessity)</div>
+        </div>
+        <div class="trap-alert"><div class="trap-icon">⚠️</div><div><strong>Exam Tip:</strong><p>ICD-10-CM = diagnoses (why). CPT = procedures (what was done). HCPCS = supplies/drugs/equipment. Know which code set belongs to which category.</p></div></div>
+      </div>
+    </div>
+
+    <div class="deep-step">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#EFF6FF;">📤</div>
+        <div class="ds-title"><h4>Step 8: Claim Submission</h4><p>Sending the clean claim to the payer</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;"><span class="glossary-term" data-def="Claim Submission: Sending the completed, coded claim form (CMS-1500 for professional, UB-04 for institutional) to the payer — typically via electronic data interchange (EDI) through a clearinghouse.">Claim submission</span> is the act of transmitting the completed claim to the payer. Professional services use the <strong>CMS-1500</strong> form; institutional claims use the <strong>UB-04</strong>. Most claims are submitted electronically via EDI through a clearinghouse. A <span class="glossary-term" data-def="Clean Claim: A claim that contains all required information and no errors, allowing it to be processed without additional information being needed.">clean claim</span> is one that is complete and error-free — the goal of every submission.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Billing specialist / billing department</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Incomplete claim fields, wrong payer address, late filing</div>
+          <div class="risk-item risk-deny">🚫 <strong>Denial Risk</strong><br>Timely filing denial if claim submitted past payer's deadline</div>
+        </div>
+        <button class="wtm-btn" onclick="toggleWTM(this)">💚 CMS-1500 vs UB-04</button>
+        <div class="wtm-reveal"><strong>CMS-1500:</strong> Used by individual providers, physician offices, outpatient clinics.<br><strong>UB-04:</strong> Used by hospitals, skilled nursing facilities, outpatient hospital departments. The CBCS exam may ask which form applies in a given scenario.</div>
+      </div>
+    </div>
+
+    <div class="deep-step">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#FDF4FF;">🔄</div>
+        <div class="ds-title"><h4>Step 9: Clearinghouse Edits</h4><p>Format checking before the payer sees the claim</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;">A <span class="glossary-term" data-def="Clearinghouse: A third-party entity that receives electronic claims from providers, performs format and data validation checks, and forwards clean claims to payers.">clearinghouse</span> is a third-party intermediary that receives claims from providers, runs <strong>front-end edits</strong> for format and data errors, and then routes clean claims to the appropriate payer. If the clearinghouse finds errors, it <strong>rejects</strong> the claim back to the provider — the claim never reaches the payer. This is different from a payer denial.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Clearinghouse (automated) → billing specialist reviews rejections</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Rejected claims delay payment; resubmission required</div>
+          <div class="risk-item risk-deny">🚫 <strong>Rejection Types</strong><br>Missing NPI, invalid diagnosis code, wrong format</div>
+        </div>
+        <div class="trap-alert"><div class="trap-icon">⚠️</div><div><strong>CRITICAL Exam Trap:</strong><p><strong>Clearinghouse REJECTION</strong> = Format error, claim returned BEFORE reaching payer.<br><strong>Payer DENIAL</strong> = Coverage/medical necessity issue, claim reached payer but was not paid.<br>These require different responses!</p></div></div>
+      </div>
+    </div>
+
+    <div class="deep-step">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#F0FDF4;">⚖️</div>
+        <div class="ds-title"><h4>Step 10: Adjudication</h4><p>The payer's decision-making process</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;"><span class="glossary-term" data-def="Adjudication: The process by which a payer reviews a submitted claim and determines the appropriate payment based on the plan's coverage, medical necessity, and contractual rates.">Adjudication</span> is the payer's internal claim review process. The payer evaluates: (1) Is the patient eligible? (2) Was authorization obtained? (3) Is the service medically necessary? (4) Was the claim submitted correctly? (5) What is the contracted payment rate? The result is payment, partial payment, or denial. The outcome is communicated via the <strong>ERA</strong> or <strong>EOB</strong>.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Payer (insurance company) internally</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Underpayment, denial, or request for additional info</div>
+          <div class="risk-item risk-deny">🚫 <strong>Denial Categories</strong><br>Medical necessity, eligibility, auth, timely filing, bundling</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Concept check Q for steps 6-10 -->
+    <div class="question-block">
+      <span class="q-label q-label-analyze">Analysis</span>
+      <div class="question-text">A claim was submitted electronically and returned the same day with an error message: "Invalid NPI — Provider not found." At which step did this claim stop, and what type of action is needed?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('dd-q2','a',this)">A. Adjudication — the payer denied it; file an appeal with the correct NPI</button>
+        <button class="answer-btn" onclick="answerQ('dd-q2','b',this)">B. Clearinghouse edits — the claim was rejected; correct the NPI and resubmit</button>
+        <button class="answer-btn" onclick="answerQ('dd-q2','c',this)">C. Coding — the coder must attach the NPI to the diagnosis codes</button>
+        <button class="answer-btn" onclick="answerQ('dd-q2','d',this)">D. Claim submission — the claim was never sent to the payer and must be re-coded</button>
+      </div>
+      <div class="rationale-box" id="rat-dd-q2">
+        <div class="r-correct">✅ Correct: B — Clearinghouse rejection; correct and resubmit</div>
+        <p>An invalid NPI is a <strong>format/data error</strong> that is caught at the clearinghouse level (Step 9). The claim was <strong>rejected</strong> — not denied. It never reached the payer. The correct action is to fix the NPI on the claim and resubmit it — not to file an appeal.</p>
+        <div class="r-wrong">❌ A: Appeals are for payer denials after adjudication — this claim didn't reach the payer.</div>
+        <div class="r-wrong">❌ C: Coders assign diagnosis and procedure codes — NPI is a billing data element, not a coding element.</div>
+        <div class="r-wrong">❌ D: The claim was submitted correctly in terms of transmission — the error is in the data, not the submission process itself.</div>
+        <div class="r-trap">🪤 Key: "Returned same day" = clearinghouse rejection (fast). Payer denials take days/weeks through adjudication.</div>
+      </div>
+    </div>
+
+    <!-- Q — CMS-1500 -->
+    <div class="question-block">
+      <span class="q-label q-label-recog">Recognition</span>
+      <div class="question-text">A solo family medicine physician submits claims for outpatient office visits. Which claim form should be used?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('dd-q3','a',this)">A. UB-04</button>
+        <button class="answer-btn" onclick="answerQ('dd-q3','b',this)">B. CMS-1500</button>
+        <button class="answer-btn" onclick="answerQ('dd-q3','c',this)">C. HCFA-1450</button>
+        <button class="answer-btn" onclick="answerQ('dd-q3','d',this)">D. ANSI X12 837I</button>
+      </div>
+      <div class="rationale-box" id="rat-dd-q3">
+        <div class="r-correct">✅ Correct: B — CMS-1500</div>
+        <p>The <strong>CMS-1500</strong> is the standard paper claim form for professional services — including individual physicians, physician offices, and outpatient/non-facility providers. The UB-04 is for hospital/institutional claims.</p>
+        <div class="r-wrong">❌ A: UB-04 is for hospitals and institutional providers.</div>
+        <div class="r-wrong">❌ C: HCFA-1450 is the old name for the UB-04 — still wrong for a physician office.</div>
+        <div class="r-wrong">❌ D: 837I is the electronic transaction standard for institutional claims — not a paper form for a physician office.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUB 2: Steps 11-15 -->
+  <div class="sub-panel" id="deep-sub-2">
+
+    <div class="deep-step">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#EFF6FF;">📄</div>
+        <div class="ds-title"><h4>Step 11: ERA / EOB</h4><p>Reading the payer's payment explanation</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;">After adjudication, the payer sends the payment explanation. <span class="glossary-term" data-def="ERA (Electronic Remittance Advice): The electronic version of the EOB, sent by the payer to the provider detailing how claims were processed and paid.">ERA (Electronic Remittance Advice)</span> is the electronic version; <span class="glossary-term" data-def="EOB (Explanation of Benefits): A document from the payer explaining what was billed, what was allowed, what was paid, and what remains as patient responsibility.">EOB (Explanation of Benefits)</span> is the paper version sometimes also sent to the patient. Both contain: amount billed, allowed amount, contractual adjustment, amount paid, and patient responsibility.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Billing specialist / A/R team reads and posts ERA/EOB</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Misreading ERA leads to incorrect payment posting</div>
+          <div class="risk-item risk-deny">🚫 <strong>Watch For</strong><br>Denial reason codes on the ERA — these tell you WHY a claim was denied</div>
+        </div>
+        <button class="wtm-btn" onclick="toggleWTM(this)">💚 ERA vs EOB — Know the Difference</button>
+        <div class="wtm-reveal"><strong>ERA:</strong> Electronic, goes directly to the billing system for auto-posting.<br><strong>EOB:</strong> May be paper or electronic; often sent to both provider AND patient.<br>Both contain the same data — format differs. The CBCS exam may test which goes to whom.</div>
+      </div>
+    </div>
+
+    <div class="deep-step">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#F0FDF4;">💰</div>
+        <div class="ds-title"><h4>Step 12: Payment Posting</h4><p>Recording payer payments and adjustments</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;"><span class="glossary-term" data-def="Payment Posting: Recording the payer's payment, contractual adjustments, and patient responsibility balance into the practice management system.">Payment posting</span> is the process of recording the payer's payment into the billing system, applying contractual adjustments (write-offs per the payer contract), and calculating the remaining patient balance. Accurate posting is essential for correct A/R balances and for identifying underpayments or denials.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Payment poster / billing specialist</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Posting to wrong patient account; incorrect adjustment amounts</div>
+          <div class="risk-item risk-deny">🚫 <strong>Risk</strong><br>Missed denials if not properly reviewed during posting</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deep-step">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#FFF7ED;">📞</div>
+        <div class="ds-title"><h4>Step 13: Denial Follow-Up</h4><p>Identifying and correcting denied claims</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;"><span class="glossary-term" data-def="Denial Follow-Up: The process of reviewing denied claims, identifying the reason for denial, correcting any errors, and taking appropriate action (resubmission, appeal, or write-off).">Denial follow-up</span> involves: reviewing denied claims from the ERA/EOB, analyzing the denial reason code, determining the correct corrective action, and either resubmitting a corrected claim or initiating an appeal. Not all denials require appeals — some require simple corrections and resubmission.</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>A/R specialist / denial management team</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Delayed follow-up → timely filing for appeals may expire</div>
+          <div class="risk-item risk-deny">🚫 <strong>Key Decision</strong><br>Corrected resubmission vs. formal appeal — choose correctly!</div>
+        </div>
+        <div class="trap-alert"><div class="trap-icon">⚠️</div><div><strong>Exam Trap — Resubmission vs. Appeal:</strong><p><strong>Corrected claim resubmission:</strong> Used when the original claim had an error (wrong code, missing info). Fix the error and resubmit.<br><strong>Appeal:</strong> Used when the claim was correct but the payer denied it inappropriately. Dispute the decision.</p></div></div>
+      </div>
+    </div>
+
+    <div class="deep-step">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#EDE9FE;">⚖️</div>
+        <div class="ds-title"><h4>Step 14: Appeals</h4><p>Formally contesting an inappropriate denial</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;">An <span class="glossary-term" data-def="Appeal: A formal request to a payer to reconsider a denial decision, supported by clinical documentation, coding rationale, or policy evidence.">appeal</span> is a formal written request asking the payer to reconsider its denial decision. Appeals require <strong>supporting documentation</strong> — such as clinical notes, medical necessity rationale, or policy language showing the denial was incorrect. Each payer has defined appeal timelines and levels (first-level appeal, second-level, external review).</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>A/R specialist / billing manager / clinical staff for records</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>Missing the appeal deadline = lost revenue</div>
+          <div class="risk-item risk-deny">🚫 <strong>Key Documentation</strong><br>Medical records, operative reports, physician letters</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deep-step">
+      <div class="deep-step-header" onclick="toggleDeepStep(this)">
+        <div class="ds-icon" style="background:#FEF2F2;">🏦</div>
+        <div class="ds-title"><h4>Step 15: Collections</h4><p>Pursuing remaining patient balances</p></div>
+        <div class="ds-toggle">▶</div>
+      </div>
+      <div class="deep-step-body">
+        <p style="font-size:0.87rem;line-height:1.7;margin-bottom:12px;">After all payer options are exhausted, the remaining patient balance may be sent to <span class="glossary-term" data-def="Collections: The process of pursuing payment of outstanding patient balances through statements, payment plans, and if necessary, external collection agencies.">collections</span>. This begins with patient statements and payment plan offers, then may escalate to an internal collections team or external collection agency. Proper collections workflow must comply with the FDCPA (Fair Debt Collection Practices Act).</p>
+        <div class="risk-grid">
+          <div class="risk-item risk-who">👤 <strong>Who Handles It</strong><br>Patient accounts team / external collection agency</div>
+          <div class="risk-item risk-risk">⚠️ <strong>Risk</strong><br>FDCPA violations if collections handled improperly</div>
+          <div class="risk-item risk-deny">🚫 <strong>Compliance Note</strong><br>Collections on Medicare/Medicaid patients has special rules</div>
+        </div>
+        <button class="wtm-btn" onclick="toggleWTM(this)">💚 Why Collections is a Last Resort</button>
+        <div class="wtm-reveal">The CBCS exam emphasizes that collections should occur only after all payer options are exhausted — all denials worked, all appeals filed, and all EOBs reviewed. Sending a claim to collections too early or without proper patient communication is both an operational and compliance risk.</div>
+      </div>
+    </div>
+
+    <!-- Concept Q steps 11-15 -->
+    <div class="question-block">
+      <span class="q-label q-label-apply">Application</span>
+      <div class="question-text">A claim was denied because the diagnosis code does not support the procedure performed (lack of medical necessity). The original claim was coded correctly — the denial appears to be a payer error. What is the <strong>most appropriate action</strong>?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('dd-q4','a',this)">A. Write off the claim as a bad debt and send the patient to collections</button>
+        <button class="answer-btn" onclick="answerQ('dd-q4','b',this)">B. Resubmit the claim with a different diagnosis code to improve approval chances</button>
+        <button class="answer-btn" onclick="answerQ('dd-q4','c',this)">C. File a formal appeal with supporting clinical documentation demonstrating medical necessity</button>
+        <button class="answer-btn" onclick="answerQ('dd-q4','d',this)">D. Ask the patient to pay in full since the payer denied the claim</button>
+      </div>
+      <div class="rationale-box" id="rat-dd-q4">
+        <div class="r-correct">✅ Correct: C — File a formal appeal with clinical documentation</div>
+        <p>If the original claim was coded correctly and the denial appears to be an error by the payer, the appropriate response is a <strong>formal appeal</strong>. The appeal should include clinical documentation (physician notes, medical records) that demonstrates the service was medically necessary for the documented diagnosis.</p>
+        <div class="r-wrong">❌ A: Writing off and sending to collections is premature — all appeal options must be exhausted first.</div>
+        <div class="r-wrong">❌ B: Changing the diagnosis code to get approval when the original was correct is fraudulent upcoding or miscoding.</div>
+        <div class="r-wrong">❌ D: Shifting the financial responsibility to the patient without exhausting payer options may violate contract terms and patient billing policies.</div>
+        <div class="r-trap">🪤 Option B is the most dangerous distractor — never change codes just to get a claim paid if the original coding was accurate. That's fraud.</div>
+      </div>
+    </div>
+
+    <!-- Q ERA/EOB -->
+    <div class="question-block">
+      <span class="q-label q-label-under">Understanding</span>
+      <div class="question-text">What is the <strong>primary purpose</strong> of the ERA/EOB in the revenue cycle?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('dd-q5','a',this)">A. To notify the patient of their appointment copay before the visit</button>
+        <button class="answer-btn" onclick="answerQ('dd-q5','b',this)">B. To communicate the payer's claim processing decisions, including payment amounts, adjustments, and denial reasons</button>
+        <button class="answer-btn" onclick="answerQ('dd-q5','c',this)">C. To record the provider's contracted rate with the payer</button>
+        <button class="answer-btn" onclick="answerQ('dd-q5','d',this)">D. To authorize the provider to render services to the patient</button>
+      </div>
+      <div class="rationale-box" id="rat-dd-q5">
+        <div class="r-correct">✅ Correct: B</div>
+        <p>The ERA/EOB communicates the payer's claim decision: what was billed, what was allowed, the contractual adjustment, the payer's payment amount, and the patient's remaining responsibility. It also includes denial reason codes if any services were denied. This is the document the billing team uses to post payments and identify denials to work.</p>
+        <div class="r-wrong">❌ A: Copay notification happens during insurance verification before the visit — not via ERA/EOB.</div>
+        <div class="r-wrong">❌ C: Contracted rates are established in provider agreements — not communicated through ERA/EOB.</div>
+        <div class="r-wrong">❌ D: Authorization is pre-visit approval — completely different document and process.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUB 3: Additional Questions -->
+  <div class="sub-panel" id="deep-sub-3">
+
+    <div class="card card-purple">
+      <h3>🧠 Deep Dive Concept Check — Additional Questions</h3>
+      <p style="font-size:0.84rem;">These questions test your deep understanding of the claim lifecycle from multiple angles.</p>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block">
+      <span class="q-label q-label-higher">Higher-Order</span>
+      <div class="question-text">A billing specialist is working denial follow-up. She sees a denial reason code: "Claim submitted after timely filing deadline." The provider submits claims within 30 days of the date of service. This specific payer requires claims within 90 days. Which step in the revenue cycle most likely contributed to this issue?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('dd-q6','a',this)">A. Step 12 (Payment posting) — the payment was posted too late</button>
+        <button class="answer-btn" onclick="answerQ('dd-q6','b',this)">B. Step 4 (Insurance verification) — the payer's timely filing deadline was not confirmed during verification</button>
+        <button class="answer-btn" onclick="answerQ('dd-q6','c',this)">C. Step 8 (Claim submission) — the office submits too quickly, before coding is complete</button>
+        <button class="answer-btn" onclick="answerQ('dd-q6','d',this)">D. Step 10 (Adjudication) — the payer took too long to process</button>
+      </div>
+      <div class="rationale-box" id="rat-dd-q6">
+        <div class="r-correct">✅ Correct: B</div>
+        <p>Wait — if the office submits within 30 days and the payer requires 90 days, the claim should NOT have a timely filing denial (30 &lt; 90 = well within deadline). The issue must be elsewhere. This is a <strong>reasoning trap</strong>: re-read the scenario. The office submits within 30 days. This payer's limit is 90 days. The claim should be fine... UNLESS the verification team did not confirm whether the payer on file is the correct/current payer, and the claim went to the wrong payer entirely — meaning the claim to the correct payer was never submitted before the deadline.</p>
+        <div class="r-clue">🔍 Advanced reasoning: Timely filing denials from the correct payer when submitting early usually mean: wrong payer billed, or coverage changed — both traced back to verification failure.</div>
+        <div class="r-trap">🪤 This is a complex scenario designed to make you think about the root cause. The answer is B because inadequate verification can result in claims going to the wrong payer, with the correct payer's deadline expiring.</div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-block">
+      <span class="q-label q-label-workflow">Workflow Logic</span>
+      <div class="question-text">Which statement best describes the relationship between <span class="glossary-term" data-def="Contractual Adjustment: The difference between the billed amount and the payer-contracted allowed amount, written off by the provider.">contractual adjustment</span> and payment posting?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('dd-q7','a',this)">A. Contractual adjustments are applied by the coder before the claim is submitted</button>
+        <button class="answer-btn" onclick="answerQ('dd-q7','b',this)">B. Contractual adjustments are the write-off of the difference between billed and allowed amount, applied during payment posting</button>
+        <button class="answer-btn" onclick="answerQ('dd-q7','c',this)">C. Contractual adjustments represent the patient's copay portion collected at registration</button>
+        <button class="answer-btn" onclick="answerQ('dd-q7','d',this)">D. Contractual adjustments are penalties assessed by the clearinghouse for rejected claims</button>
+      </div>
+      <div class="rationale-box" id="rat-dd-q7">
+        <div class="r-correct">✅ Correct: B</div>
+        <p>When a provider is in-network (contracted) with a payer, they agree to accept the payer's <strong>allowed amount</strong> as payment in full. The difference between the amount billed and the allowed amount is a <strong>contractual adjustment</strong> — a write-off that is applied during payment posting. This is not a penalty or a patient balance.</p>
+        <div class="r-wrong">❌ A: Coders apply codes — they don't apply financial adjustments.</div>
+        <div class="r-wrong">❌ C: The copay is the patient's cost-sharing — separate from contractual adjustments.</div>
+        <div class="r-wrong">❌ D: Clearinghouses don't assess financial penalties — they reject claims with format errors.</div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-block">
+      <span class="q-label q-label-higher">Higher-Order</span>
+      <div class="question-text">A provider received an ERA showing that a claim for a surgical procedure was paid at 50% of the allowed amount. No denial code is present. The payer note says "bundled per CCI edits." What does this mean and what should the billing specialist do FIRST?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('dd-q8','a',this)">A. The claim was a duplicate; the specialist should void it and resubmit</button>
+        <button class="answer-btn" onclick="answerQ('dd-q8','b',this)">B. CCI bundling means one procedure is considered inclusive to another; review whether a modifier was needed to un-bundle the codes appropriately</button>
+        <button class="answer-btn" onclick="answerQ('dd-q8','c',this)">C. The payer reduced payment due to timely filing — appeal immediately</button>
+        <button class="answer-btn" onclick="answerQ('dd-q8','d',this)">D. Post the payment and send the 50% balance to the patient as coinsurance</button>
+      </div>
+      <div class="rationale-box" id="rat-dd-q8">
+        <div class="r-correct">✅ Correct: B — Review for correct modifier usage before taking further action</div>
+        <p><strong>CCI (Correct Coding Initiative) edits</strong> are Medicare rules that prevent providers from billing certain procedure code combinations that are considered redundant or inclusive of each other. When a payer bundles codes, it means they believe one code's payment includes the other service. The specialist should FIRST review whether a <strong>modifier</strong> (e.g., Modifier -59 or XS/XE/XP/XU) was clinically appropriate to unbundle the codes and was not included on the original claim.</p>
+        <div class="r-wrong">❌ A: No indication of duplication — bundling and duplication are different issues.</div>
+        <div class="r-wrong">❌ C: Timely filing reduction would show a different denial code.</div>
+        <div class="r-wrong">❌ D: Jumping to patient billing without resolving the CCI issue means losing legitimate reimbursement.</div>
+        <div class="r-clue">🔍 Workplace skill: Always investigate CCI bundling before posting and billing the patient. An appropriate modifier may recover the payment legally.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wtd-box">
+    <strong>✅ Deep Dive Complete!</strong>
+    You now have detailed knowledge of all 15 revenue cycle steps. Continue to Status, Edits, Resubmission &amp; Follow-Up.
+  </div>
+  <div style="text-align:center;margin-top:14px;">
+    <button class="btn btn-blue" onclick="showTab(4);earnBadge('badge-deep-dive')">Next: Status, Edits &amp; Follow-Up →</button>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 4: STATUS, EDITS, RESUBMISSION & FOLLOW-UP
+════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-4">
+
+  <div class="section-intro">
+    <h2>📋 Status, Edits, Resubmission &amp; Follow-Up</h2>
+    <div class="learn-grid">
+      <div class="learn-item">📘 What You'll Learn<span>Delinquent claims, suspended claims, resubmission, corrected claims, and appeals logic</span></div>
+      <div class="learn-item">🖱️ What To Do<span>Click status cards, answer scenario questions</span></div>
+      <div class="learn-item">✅ How to Check<span>Rationale explains the "what first" and "which action" logic</span></div>
+      <div class="learn-item">⭐ Points Here<span>Up to 120 points in this section</span></div>
+    </div>
+  </div>
+
+  <div class="sub-tabs" id="status-sub-tabs">
+    <button class="sub-tab active" onclick="showSubTab('status',0,this)">Claim Status Types</button>
+    <button class="sub-tab" onclick="showSubTab('status',1,this)">Follow-Up Workflow</button>
+    <button class="sub-tab" onclick="showSubTab('status',2,this)">Resubmission vs Appeals</button>
+    <button class="sub-tab" onclick="showSubTab('status',3,this)">Questions</button>
+  </div>
+
+  <!-- STATUS TYPES -->
+  <div class="sub-panel active" id="status-sub-0">
+    <div class="card card-blue">
+      <h3>📊 Claim Status — Know These Cold</h3>
+      <p style="font-size:0.84rem;margin-bottom:14px;">Click each status card to reveal the follow-up action. The CBCS exam frequently tests "what is the next step when a claim has this status?"</p>
+    </div>
+
+    <div class="status-card" onclick="this.classList.toggle('open')">
+      <div class="status-icon">⏰</div>
+      <div>
+        <div class="status-name">Delinquent Claim</div>
+        <div class="status-def">A claim that has not received a response (payment or denial) within the payer's standard processing timeframe — typically 30–45 days for commercial, 14–30 for Medicare.</div>
+        <div class="status-action">
+          <strong>🔍 What to do FIRST:</strong> Check claim status with the payer (call, payer portal, or 276/277 transaction). Do NOT resubmit without first determining the claim's current status — resubmitting a claim that is still in process could result in a duplicate claim denial.
+          <br><br><span class="chip chip-red">Do NOT resubmit blindly</span> <span class="chip chip-blue">DO check status first</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-card" onclick="this.classList.toggle('open')">
+      <div class="status-icon">🔄</div>
+      <div>
+        <div class="status-name">Suspended Claim</div>
+        <div class="status-def">A claim that is pending additional information or review by the payer — it has been received but not yet processed. Also called "pending" or "in process."</div>
+        <div class="status-action">
+          <strong>🔍 What to do:</strong> Monitor the claim — it is in the payer's system but requires their internal review. If suspended for an unusually long time, contact the payer to inquire about the reason and expected processing timeframe. Do NOT resubmit a suspended claim.
+          <br><br><span class="chip chip-yellow">Monitor — Do Not Resubmit</span> <span class="chip chip-blue">Follow up with payer if excessive</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-card" onclick="this.classList.toggle('open')">
+      <div class="status-icon">❌</div>
+      <div>
+        <div class="status-name">Denied Claim</div>
+        <div class="status-def">A claim that has been adjudicated and the payer has issued a non-payment decision, with a denial reason code provided in the ERA/EOB.</div>
+        <div class="status-action">
+          <strong>🔍 What to do:</strong> Read the denial reason code. Determine: Is the denial due to a billing error (resubmit corrected claim)? OR is the denial inappropriate/incorrect (file an appeal with documentation)? Do NOT automatically write off or appeal every denial — identify the root cause first.
+          <br><br><span class="chip chip-red">Read denial code first</span> <span class="chip chip-green">Then: correct/resubmit OR appeal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-card" onclick="this.classList.toggle('open')">
+      <div class="status-icon">✅</div>
+      <div>
+        <div class="status-name">Paid Claim</div>
+        <div class="status-def">A claim that has been adjudicated and payment has been issued by the payer.</div>
+        <div class="status-action">
+          <strong>🔍 What to do:</strong> Post the payment from the ERA/EOB. Apply contractual adjustments. Determine patient balance and send statement. If payment is less than expected, review for underpayment and check contracted rate compliance.
+          <br><br><span class="chip chip-green">Post payment → calculate patient balance</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-card" onclick="this.classList.toggle('open')">
+      <div class="status-icon">🚫</div>
+      <div>
+        <div class="status-name">Rejected Claim (Clearinghouse)</div>
+        <div class="status-def">A claim that was returned by the clearinghouse before reaching the payer due to format or data errors.</div>
+        <div class="status-action">
+          <strong>🔍 What to do:</strong> Identify the error reported by the clearinghouse (missing NPI, invalid code format, etc.). Correct the specific error in the claim. Resubmit promptly — watch for timely filing deadlines. Note: A clearinghouse rejection does NOT constitute a payer denial.
+          <br><br><span class="chip chip-red">Correct specific error</span> <span class="chip chip-blue">Resubmit quickly</span> <span class="chip chip-yellow">Watch timely filing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q -->
+    <div class="question-block">
+      <span class="q-label q-label-apply">Application</span>
+      <div class="question-text">A claim was submitted 20 days ago. No payment or denial has been received. What is the <strong>most appropriate first action</strong>?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('st-q1','a',this)">A. Resubmit the claim immediately to avoid timely filing issues</button>
+        <button class="answer-btn" onclick="answerQ('st-q1','b',this)">B. Write off the claim and bill the patient for the full amount</button>
+        <button class="answer-btn" onclick="answerQ('st-q1','c',this)">C. Obtain claim status from the payer before taking further action</button>
+        <button class="answer-btn" onclick="answerQ('st-q1','d',this)">D. File an appeal since no response was received within 14 days</button>
+      </div>
+      <div class="rationale-box" id="rat-st-q1">
+        <div class="r-correct">✅ Correct: C — Obtain claim status FIRST</div>
+        <p>A claim with no response at 20 days may be delinquent or simply suspended (pending in the payer's system). The correct first step is <strong>always to check claim status</strong> — using the payer portal, a phone call, or the 276/277 electronic transaction. Resubmitting before checking status risks a duplicate claim denial.</p>
+        <div class="r-wrong">❌ A: Resubmitting blindly risks duplicate claim denial — check status first.</div>
+        <div class="r-wrong">❌ B: Writing off and billing the patient is premature and potentially a contract violation.</div>
+        <div class="r-wrong">❌ D: You cannot appeal a claim that hasn't been denied. Appeals require a denial decision.</div>
+        <div class="r-trap">🪤 Classic CBCS trap: "Delinquent claim → what first?" The answer is ALWAYS check status before any action.</div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block">
+      <span class="q-label q-label-analyze">Analysis</span>
+      <div class="question-text">A claim has been confirmed as suspended with the payer. The billing specialist is frustrated and wants to resubmit it. What should she do instead?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('st-q2','a',this)">A. Resubmit the claim with a note explaining the suspension</button>
+        <button class="answer-btn" onclick="answerQ('st-q2','b',this)">B. Monitor the claim and follow up with the payer if the suspension period becomes excessive</button>
+        <button class="answer-btn" onclick="answerQ('st-q2','c',this)">C. Immediately file an appeal because the payer hasn't processed the claim</button>
+        <button class="answer-btn" onclick="answerQ('st-q2','d',this)">D. Write off the claim since payers rarely pay suspended claims</button>
+      </div>
+      <div class="rationale-box" id="rat-st-q2">
+        <div class="r-correct">✅ Correct: B — Monitor and follow up if excessive</div>
+        <p>A <strong>suspended claim is in the payer's system</strong> — it has not been denied. Resubmitting it will cause a duplicate claim. Appeals are only appropriate after a formal denial. The correct action is to <strong>monitor</strong> the claim and contact the payer if the suspension period seems unusually long, asking for a timeline or the specific reason for the hold.</p>
+        <div class="r-wrong">❌ A: Resubmitting a suspended claim creates a duplicate — risk of duplicate claim denial.</div>
+        <div class="r-wrong">❌ C: Appeals require an actual denial decision — a suspension is not a denial.</div>
+        <div class="r-wrong">❌ D: This is false — payers do pay suspended claims once their internal review is complete.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOLLOW-UP WORKFLOW -->
+  <div class="sub-panel" id="status-sub-1">
+
+    <div class="card card-teal">
+      <h3>🔄 Denial Follow-Up Workflow</h3>
+      <p style="font-size:0.85rem;margin-bottom:14px;">This is the systematic process an A/R specialist uses when working denied claims. Know this sequence for the exam.</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+      <div class="step-card" onclick="this.classList.toggle('expanded')">
+        <div class="sc-num" style="background:linear-gradient(135deg,var(--blue),var(--blue-dark))">1</div>
+        <div class="sc-body">
+          <h4>Receive &amp; Review the ERA/EOB</h4>
+          <p>Identify denied claims and read the denial reason codes</p>
+          <div class="sc-detail">Read the ERA/EOB line by line. Identify which services were denied and what the specific denial reason code states. Do not skip this step — the reason code tells you exactly what went wrong and what action to take next.</div>
+        </div>
+      </div>
+      <div class="step-card" onclick="this.classList.toggle('expanded')">
+        <div class="sc-num" style="background:linear-gradient(135deg,var(--green),var(--green-dark))">2</div>
+        <div class="sc-body">
+          <h4>Identify Root Cause</h4>
+          <p>Was this a billing error, or was the denial inappropriate?</p>
+          <div class="sc-detail">Ask: Did the office make an error? (Wrong code, missing auth, demographic mismatch) → Correct and resubmit. OR: Was the claim correct but denied incorrectly by the payer? (Medical necessity dispute, coverage question) → File an appeal with documentation.</div>
+        </div>
+      </div>
+      <div class="step-card" onclick="this.classList.toggle('expanded')">
+        <div class="sc-num" style="background:linear-gradient(135deg,var(--yellow),var(--yellow-dark))">3</div>
+        <div class="sc-body">
+          <h4>Determine Correct Action Path</h4>
+          <p>Corrected resubmission vs. formal appeal</p>
+          <div class="sc-detail"><strong>Corrected claim:</strong> Use when an error was made on the original claim. Submit with the corrected information. Include a bill type indicator "7" (correction) or frequency code to indicate it's a corrected claim.<br><strong>Appeal:</strong> Use when the claim was correct and the denial was inappropriate. Submit formal appeal letter with supporting documentation within the payer's appeal timeframe.</div>
+        </div>
+      </div>
+      <div class="step-card" onclick="this.classList.toggle('expanded')">
+        <div class="sc-num" style="background:linear-gradient(135deg,var(--purple),var(--purple-dark))">4</div>
+        <div class="sc-body">
+          <h4>Take Action &amp; Document</h4>
+          <p>Execute the chosen path and document everything</p>
+          <div class="sc-detail">Whether resubmitting or appealing, document the action in the patient's account: date of action, method, reference number, who was contacted. Set a follow-up date. Track the claim on the A/R aging report.</div>
+        </div>
+      </div>
+      <div class="step-card" onclick="this.classList.toggle('expanded')">
+        <div class="sc-num" style="background:linear-gradient(135deg,var(--orange),#C2410C))">5</div>
+        <div class="sc-body">
+          <h4>Monitor &amp; Escalate if Needed</h4>
+          <p>Check for resolution; escalate to manager or external review</p>
+          <div class="sc-detail">After resubmission or appeal, track the account. If the appeal is denied again, options include: second-level appeal, external/independent review, or regulatory complaint. Know when to escalate and when to write off per office policy.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trap-alert">
+      <div class="trap-icon">⚠️</div>
+      <div>
+        <strong>Exam Trap: What to Check BEFORE Rebilling</strong>
+        <p>Before resubmitting ANY denied or corrected claim, verify: (1) Is the claim still within timely filing for the corrected submission? (2) Has the patient's coverage changed? (3) Was the original denial reason addressed? Resubmitting without checking these risks a second denial for the same or different reason.</p>
+      </div>
+    </div>
+
+    <!-- Q -->
+    <div class="question-block">
+      <span class="q-label q-label-higher">Higher-Order</span>
+      <div class="question-text">A claim was denied with reason code: "Patient not eligible on date of service." The A/R specialist calls the payer and confirms the patient was actually covered but the wrong insurance ID was submitted on the claim. What is the <strong>correct action</strong>?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('st-q3','a',this)">A. File a formal appeal citing that the patient was covered</button>
+        <button class="answer-btn" onclick="answerQ('st-q3','b',this)">B. Submit a corrected claim with the correct insurance ID</button>
+        <button class="answer-btn" onclick="answerQ('st-q3','c',this)">C. Write off the claim since eligibility denials cannot be reversed</button>
+        <button class="answer-btn" onclick="answerQ('st-q3','d',this)">D. Bill the patient since the payer denied the claim</button>
+      </div>
+      <div class="rationale-box" id="rat-st-q3">
+        <div class="r-correct">✅ Correct: B — Submit a corrected claim</div>
+        <p>This denial was caused by a <strong>billing error</strong> (wrong insurance ID) — not an inappropriate denial. The correct action is to <strong>submit a corrected claim</strong> with the accurate insurance ID. An appeal is not appropriate here because the denial was technically correct (wrong ID was submitted). The fix is to correct the data and resubmit.</p>
+        <div class="r-wrong">❌ A: Appeals are for inappropriate denials. This denial was technically accurate — the wrong ID was submitted.</div>
+        <div class="r-wrong">❌ C: This is absolutely recoverable — eligibility denials due to billing errors are correctable.</div>
+        <div class="r-wrong">❌ D: Billing the patient before exhausting payer options is premature and may violate payer contracts.</div>
+        <div class="r-trap">🪤 Critical distinction: "Wrong info submitted" = corrected claim. "Correct info but denied anyway" = appeal. CBCS tests this constantly.</div>
+      </div>
+    </div>
+
+    <!-- Q -->
+    <div class="question-block">
+      <span class="q-label q-label-workflow">Workflow Logic</span>
+      <div class="question-text">During denial follow-up, the billing specialist finds a claim denied for "no prior authorization on file." She verifies that authorization WAS obtained before the service. What should she do?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('st-q4','a',this)">A. Resubmit the original claim without changes</button>
+        <button class="answer-btn" onclick="answerQ('st-q4','b',this)">B. Accept the denial and bill the patient</button>
+        <button class="answer-btn" onclick="answerQ('st-q4','c',this)">C. File an appeal with documentation of the authorization number and approval</button>
+        <button class="answer-btn" onclick="answerQ('st-q4','d',this)">D. Contact the clearinghouse to reopen the claim</button>
+      </div>
+      <div class="rationale-box" id="rat-st-q4">
+        <div class="r-correct">✅ Correct: C — Appeal with authorization documentation</div>
+        <p>If authorization was genuinely obtained but the payer denied the claim saying "no auth on file," this is an <strong>inappropriate denial</strong>. The correct response is a <strong>formal appeal</strong>, including the authorization number, the date it was granted, the name of the payer representative who granted it, and any confirmation number. This is a documentation/proof issue — provide the evidence.</p>
+        <div class="r-wrong">❌ A: Resubmitting the original claim unchanged won't add the authorization evidence.</div>
+        <div class="r-wrong">❌ B: Never accept a denial that appears to be incorrect without appealing.</div>
+        <div class="r-wrong">❌ D: Clearinghouses handle format errors before payer receipt — they cannot reopen adjudicated claims.</div>
+        <div class="r-clue">🔍 Always document authorization: number, date, grantor's name, and method (phone, portal). This documentation is your appeal evidence.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUBMISSION vs APPEALS -->
+  <div class="sub-panel" id="status-sub-2">
+
+    <div class="card card-purple">
+      <h3>⚖️ Corrected Claim Resubmission vs. Formal Appeal</h3>
+      <p style="font-size:0.85rem;margin-bottom:14px;">Choosing the wrong action path is a costly mistake — and a frequent exam trap.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
+      <div style="background:var(--blue-light);border:2px solid var(--blue);border-radius:14px;padding:16px;">
+        <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--blue-dark);margin-bottom:8px;">📝 Corrected Claim</div>
+        <ul style="font-size:0.83rem;line-height:1.8;margin-left:16px;color:var(--text);">
+          <li>Original claim had an <strong>error</strong></li>
+          <li>Wrong code, missing data, wrong payer</li>
+          <li>Fix the error and resubmit</li>
+          <li>Use frequency code to identify as corrected</li>
+          <li>Not an appeal — no dispute of payer's decision</li>
+          <li>Must be within timely filing window</li>
+        </ul>
+        <div class="chip chip-blue" style="margin-top:10px;">When: Billing/data error caused the denial</div>
+      </div>
+      <div style="background:var(--purple-light);border:2px solid var(--purple);border-radius:14px;padding:16px;">
+        <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--purple-dark);margin-bottom:8px;">⚖️ Formal Appeal</div>
+        <ul style="font-size:0.83rem;line-height:1.8;margin-left:16px;color:var(--text);">
+          <li>Original claim was <strong>correct</strong></li>
+          <li>Payer denied inappropriately</li>
+          <li>Formal written dispute with documentation</li>
+          <li>Include: medical records, auth, policy evidence</li>
+          <li>Must be filed within payer's appeal deadline</li>
+          <li>Multiple appeal levels may be available</li>
+        </ul>
+        <div class="chip chip-purple" style="margin-top:10px;">When: Payer's decision was incorrect/inappropriate</div>
+      </div>
+    </div>
+
+    <div class="card card-yellow">
+      <h3>🔍 Decision Tree: Which Action Do I Take?</h3>
+      <p style="font-size:0.84rem;margin-bottom:12px;">Use this logic every time you encounter a denial:</p>
+      <div style="font-size:0.86rem;line-height:2;">
+        <strong>1. Was there an error on the original claim?</strong><br>
+        &nbsp;&nbsp;→ YES: <span class="chip chip-blue">Submit Corrected Claim</span><br>
+        &nbsp;&nbsp;→ NO, claim was correct: ↓<br><br>
+        <strong>2. Was the denial inappropriate given the coverage and documentation?</strong><br>
+        &nbsp;&nbsp;→ YES: <span class="chip chip-purple">File a Formal Appeal</span><br>
+        &nbsp;&nbsp;→ NO, denial was correct: ↓<br><br>
+        <strong>3. Is there no path to payment from the payer?</strong><br>
+        &nbsp;&nbsp;→ Consider: Write off per contract OR bill patient per plan rules
+      </div>
+    </div>
+
+    <!-- Q - resubmission vs appeal -->
+    <div class="question-block">
+      <span class="q-label q-label-apply">Application</span>
+      <div class="question-text">A claim for a colonoscopy was denied: "Procedure code 45378 is not covered under patient's plan." The procedure was medically necessary and was covered by the patient's plan per the insurance verification done before the visit. What is the best action?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('st-q5','a',this)">A. Submit a corrected claim with a different procedure code</button>
+        <button class="answer-btn" onclick="answerQ('st-q5','b',this)">B. Write off the claim — payer determined it is not covered</button>
+        <button class="answer-btn" onclick="answerQ('st-q5','c',this)">C. File an appeal with the insurance verification record showing coverage was confirmed</button>
+        <button class="answer-btn" onclick="answerQ('st-q5','d',this)">D. Bill the patient since the payer denied the claim</button>
+      </div>
+      <div class="rationale-box" id="rat-st-q5">
+        <div class="r-correct">✅ Correct: C — Appeal with insurance verification documentation</div>
+        <p>Insurance verification confirmed coverage before the visit. The payer's denial contradicts the verified coverage. This is a case for a <strong>formal appeal</strong>, attaching the verification record as evidence that coverage was confirmed and the service was covered under the patient's plan.</p>
+        <div class="r-wrong">❌ A: Changing the procedure code when the procedure was correctly coded is fraud. Never change codes to avoid a denial.</div>
+        <div class="r-wrong">❌ B: Writing off without appealing a potentially incorrect denial is a revenue loss — exhaust appeal rights first.</div>
+        <div class="r-wrong">❌ D: Billing the patient before exhausting payer options may violate network agreements and state billing laws.</div>
+        <div class="r-trap">🪤 Always remember: Appeals exist precisely for situations where the payer's decision contradicts the coverage terms. Documentation from verification is powerful appeal evidence.</div>
+      </div>
+    </div>
+
+    <!-- Q -->
+    <div class="question-block">
+      <span class="q-label q-label-higher">Higher-Order</span>
+      <div class="question-text">An appeal was denied at the first level. The payer's EOB states: "Service does not meet criteria for medical necessity per plan guidelines." The physician believes the service was medically necessary and documented it thoroughly. What is the <strong>best next step</strong>?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('st-q6','a',this)">A. Write off the balance — first-level appeal denials are final</button>
+        <button class="answer-btn" onclick="answerQ('st-q6','b',this)">B. Bill the patient the full billed amount since the payer denied twice</button>
+        <button class="answer-btn" onclick="answerQ('st-q6','c',this)">C. Pursue a second-level appeal or request an independent external review, with a detailed physician letter and clinical documentation</button>
+        <button class="answer-btn" onclick="answerQ('st-q6','d',this)">D. Contact the clearinghouse to dispute the adjudication decision</button>
+      </div>
+      <div class="rationale-box" id="rat-st-q6">
+        <div class="r-correct">✅ Correct: C — Second-level appeal or external review</div>
+        <p>First-level appeal denials are NOT final. Most payers offer <strong>multiple levels of internal appeal</strong>, and under the ACA, patients and providers have the right to request an <strong>external independent review</strong> if internal appeals are exhausted. A physician letter addressing the specific medical necessity criteria mentioned in the denial is critical evidence at this level.</p>
+        <div class="r-wrong">❌ A: First-level denials are not final — second-level and external review options exist.</div>
+        <div class="r-wrong">❌ B: Billing the patient without exhausting appeal options is premature and may violate network agreements.</div>
+        <div class="r-wrong">❌ D: Clearinghouses have no role in adjudication disputes — they are format-checking intermediaries, not claims arbiters.</div>
+        <div class="r-clue">🔍 Workplace knowledge: Know the difference between first-level appeal, second-level appeal, and external independent review. The CBCS exam tests this escalation logic.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADDITIONAL STATUS QUESTIONS -->
+  <div class="sub-panel" id="status-sub-3">
+
+    <div class="card card-purple">
+      <h3>🎯 Status &amp; Follow-Up — Advanced Practice</h3>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-block">
+      <span class="q-label q-label-workflow">Workflow Logic</span>
+      <div class="question-text">A billing specialist checks a claim's status and the payer portal shows: "Claim received — under review." How should this claim be classified and what is the correct action?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('st-q7','a',this)">A. Denied — file an appeal immediately</button>
+        <button class="answer-btn" onclick="answerQ('st-q7','b',this)">B. Suspended/Pending — monitor and do not resubmit</button>
+        <button class="answer-btn" onclick="answerQ('st-q7','c',this)">C. Rejected — correct errors and resubmit</button>
+        <button class="answer-btn" onclick="answerQ('st-q7','d',this)">D. Delinquent — escalate to collections immediately</button>
+      </div>
+      <div class="rationale-box" id="rat-st-q7">
+        <div class="r-correct">✅ Correct: B — Suspended/Pending</div>
+        <p>"Claim received — under review" means the claim is in the payer's system and being processed. This is a <strong>suspended/pending status</strong>. The appropriate action is to <strong>monitor</strong> — do not resubmit, do not appeal, do not escalate yet. Allow the payer's review process to complete.</p>
+        <div class="r-wrong">❌ A: You cannot appeal a claim that has not been denied.</div>
+        <div class="r-wrong">❌ C: Rejections happen at the clearinghouse before reaching the payer — "under payer review" means it passed clearinghouse edits.</div>
+        <div class="r-wrong">❌ D: Collections is for patient balances — not payer-pending claims.</div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block">
+      <span class="q-label q-label-higher">Higher-Order — Scenario</span>
+      <div class="question-text">
+        <div class="scenario-panel" style="margin-bottom:10px;">
+          <div class="scenario-label">🎭 Clinical Scenario</div>
+          <div class="scenario-text">A patient was seen on March 1. The claim was submitted on March 15. The payer returned it via clearinghouse on March 16 for an invalid procedure code. The billing specialist did not notice the rejection until May 30 — 75 days after the original date of service. The payer's timely filing deadline is 90 days from DOS.</div>
+        </div>
+        What is the <strong>most urgent priority</strong> and why?
+      </div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('st-q8','a',this)">A. File an appeal citing the clearinghouse rejection as proof the claim was submitted on time</button>
+        <button class="answer-btn" onclick="answerQ('st-q8','b',this)">B. Correct the procedure code error and resubmit immediately — 15 days remain within the timely filing window</button>
+        <button class="answer-btn" onclick="answerQ('st-q8','c',this)">C. Write off the claim — the timely filing window has passed</button>
+        <button class="answer-btn" onclick="answerQ('st-q8','d',this)">D. Contact the physician to amend the documentation before resubmitting</button>
+      </div>
+      <div class="rationale-box" id="rat-st-q8">
+        <div class="r-correct">✅ Correct: B — Resubmit immediately with corrected code</div>
+        <p>March 1 DOS + 90-day filing deadline = May 30 deadline (today). There are approximately 15 days remaining (actually this is the edge of the deadline). The most urgent action is to <strong>fix the procedure code error immediately and resubmit</strong>. The original submission on March 15 was within 14 days, but the clearinghouse returned it — so it was never received by the payer. Time is critical.</p>
+        <div class="r-wrong">❌ A: Appeals are for payer denials — a clearinghouse rejection is not a payer denial. An appeal would be rejected.</div>
+        <div class="r-wrong">❌ C: The window has not fully passed — immediate action can still preserve the claim.</div>
+        <div class="r-wrong">❌ D: The physician's documentation is not the issue — the procedure code entry error is the issue. Changing documentation for billing reasons would be fraud.</div>
+        <div class="r-trap">🪤 Key learning: Clearinghouse rejections reset the clock because the payer never received the claim. Monitor your rejection reports — unresolved rejections turn into timely filing denials!</div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block">
+      <span class="q-label q-label-analyze">Analysis</span>
+      <div class="question-text">Which of the following best describes a <strong>corrected claim</strong> and when it should be used?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('st-q9','a',this)">A. A corrected claim is sent when the payer's adjudication decision was wrong</button>
+        <button class="answer-btn" onclick="answerQ('st-q9','b',this)">B. A corrected claim is submitted when an error was made on the original claim — such as wrong code, date, or provider information</button>
+        <button class="answer-btn" onclick="answerQ('st-q9','c',this)">C. A corrected claim is used when the patient's insurance changes after the date of service</button>
+        <button class="answer-btn" onclick="answerQ('st-q9','d',this)">D. A corrected claim replaces an appeal when the second-level appeal has been denied</button>
+      </div>
+      <div class="rationale-box" id="rat-st-q9">
+        <div class="r-correct">✅ Correct: B</div>
+        <p>A <strong>corrected claim</strong> is the appropriate action when the original claim contained a billing error — such as an incorrect procedure code, wrong date of service, missing modifier, or incorrect provider identifier. It is submitted with a frequency/bill type indicator showing it is a correction. It does NOT dispute the payer's decision — it corrects a provider-side error.</p>
+        <div class="r-wrong">❌ A: Disputing the payer's decision is an appeal — not a corrected claim.</div>
+        <div class="r-wrong">❌ C: Insurance changes after DOS require rebilling the correct payer — this is more of a COB or billing correction, not a "corrected claim" in the traditional sense.</div>
+        <div class="r-wrong">❌ D: Corrected claims are not a substitute for appeals and have no role after a second-level appeal denial.</div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block">
+      <span class="q-label q-label-higher">Higher-Order</span>
+      <div class="question-text">A billing manager pulls the A/R aging report and notices 35% of accounts are over 90 days with no follow-up activity documented. Which process failure does this most directly indicate?</div>
+      <div class="answer-options">
+        <button class="answer-btn" onclick="answerQ('st-q10','a',this)">A. Coding errors causing widespread medical necessity denials</button>
+        <button class="answer-btn" onclick="answerQ('st-q10','b',this)">B. Lack of systematic denial follow-up and A/R monitoring processes</button>
+        <button class="answer-btn" onclick="answerQ('st-q10','c',this)">C. Insurance verification failure at registration</button>
+        <button class="answer-btn" onclick="answerQ('st-q10','d',this)">D. Clearinghouse format issues preventing claim transmission</button>
+      </div>
+      <div class="rationale-box" id="rat-st-q10">
+        <div class="r-correct">✅ Correct: B — Lack of systematic A/R follow-up and monitoring</div>
+        <p>An aging report showing 35% of accounts over 90 days with <em>no follow-up documented</em> is a direct indicator of <strong>inadequate A/R management processes</strong>. The key phrase is "no follow-up activity" — this means denials and outstanding claims are not being worked. This is a workflow/process breakdown, not primarily a coding or verification issue.</p>
+        <div class="r-wrong">❌ A: Widespread coding denials would show denial codes on the accounts — not just "no activity."</div>
+        <div class="r-wrong">❌ C: Verification failures affect front-end eligibility — they wouldn't cause 90-day aging without follow-up.</div>
+        <div class="r-wrong">❌ D: Clearinghouse issues cause immediate rejections — they would show on the aging if unresolved but would not be the primary cause described here.</div>
+        <div class="r-clue">🔍 A/R aging reports are a key management tool. The CBCS exam may ask you to interpret what an aging report finding indicates about workflow.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wtd-box">
+    <strong>✅ Status &amp; Follow-Up Section Complete!</strong>
+    You have mastered claim status types, denial follow-up workflow, and the corrected claim vs. appeal decision. Part 2 of this lab continues with the A/R Specialist Lab, Practice Arena (50+ questions), Timed Challenge, and Rapid Review.
+  </div>
+
+  <div style="text-align:center;margin-top:18px;">
+    <div class="card card-purple" style="display:inline-block;padding:20px 30px;text-align:center;">
+      <div style="font-size:1.5rem;margin-bottom:8px;">🎉</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--purple-dark);margin-bottom:6px;">Part 1 Complete!</div>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;">Continue your mastery with <strong>Part 2</strong> — which includes the A/R Specialist Lab, 50+ NHA Practice Questions, Timed Challenge Zone, and Rapid Review cheat sheet.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-purple" onclick="earnBadge('badge-status');earnBadge('badge-starter')">🏅 Claim Your Badges</button>
+        <button class="btn btn-blue" onclick="showTab(0)">🏠 Back to Welcome</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TAB 5: Placeholder for Part 2 redirect -->
+<section class="tab-panel" id="tab-5">
+  <div style="text-align:center;padding:60px 20px;">
+    <div style="font-size:3rem;margin-bottom:16px;">📦</div>
+    <h2 style="font-family:'Fredoka One',cursive;color:var(--purple-dark);margin-bottom:8px;">Tabs 6–9 are in Part 2</h2>
+    <p style="color:var(--text-muted);font-size:0.9rem;max-width:440px;margin:0 auto;">The A/R Specialist Lab, Practice Arena (50+ questions), Timed Challenge, and Rapid Review are all in the companion Part 2 file.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <strong>CBCS Revenue Cycle &amp; Claim Lifecycle Interactive Mastery Lab — Part 1 of 2</strong><br>
+  Designed and Curriculum Developed by <strong>Hilary Homaii</strong> &nbsp;|&nbsp; NHA CBCS Aligned &nbsp;|&nbsp; Unit 2: Revenue Cycle Management
+</footer>
+
+<script>
+// ── STATE ──
+let totalPts = 0, correctCount = 0, streakCount = 0, badgeCount = 0;
+let answeredQs = {};
+let currentTab = 0;
+const tabProgress = [10, 25, 50, 75, 100];
+
+// ── TAB NAVIGATION ──
+function showTab(idx) {
+  if (idx >= 5) { alert("Tabs 6–9 are in Part 2 of this lab!"); return; }
+  document.querySelectorAll('.tab-panel').forEach((p,i) => p.classList.toggle('active', i === idx));
+  document.querySelectorAll('.nav-tab').forEach((t,i) => t.classList.toggle('active', i === idx));
+  currentTab = idx;
+  updateProgress(tabProgress[idx] || 5);
+  window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function updateProgress(pct) {
+  document.getElementById('main-progress').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct;
+}
+
+// ── ACCORDION ──
+function toggleAcc(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+// ── DEEP DIVE STEP TOGGLE ──
+function toggleDeepStep(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+// ── WHY THIS MATTERS ──
+function toggleWTM(btn) {
+  const reveal = btn.nextElementSibling;
+  const isOpen = reveal.classList.contains('show');
+  reveal.classList.toggle('show', !isOpen);
+  btn.textContent = isOpen ? '💚 Why This Matters' : '💚 Hide';
+}
+
+// ── SUB TABS ──
+function showSubTab(prefix, idx, btn) {
+  const panels = document.querySelectorAll(`[id^="${prefix}-sub-"]`);
+  const tabs = btn.parentElement.querySelectorAll('.sub-tab');
+  panels.forEach((p,i) => p.classList.toggle('active', i === idx));
+  tabs.forEach((t,i) => t.classList.toggle('active', i === idx));
+}
+
+// ── ANSWER QUESTIONS ──
+const correctAnswers = {
+  'bp-prior': 'b', 'bp-q2': 'c', 'bp-q3': 'c', 'bp-q4': 'b',
+  'bp-q5': 'b', 'bp-q6': 'b',
+  'seq-q1': 'c', 'seq-q2': 'c', 'seq-q3': 'b', 'seq-q4': 'd',
+  'seq-q5': 'b', 'seq-q6': 'b', 'seq-q7': 'b',
+  'dd-q1': 'b', 'dd-q2': 'b', 'dd-q3': 'b', 'dd-q4': 'c',
+  'dd-q5': 'b', 'dd-q6': 'b', 'dd-q7': 'b', 'dd-q8': 'b',
+  'st-q1': 'c', 'st-q2': 'b', 'st-q3': 'b', 'st-q4': 'c',
+  'st-q5': 'c', 'st-q6': 'c', 'st-q7': 'b', 'st-q8': 'b',
+  'st-q9': 'b', 'st-q10': 'b'
+};
+
+const questionPoints = {
+  'bp-q6': 15, 'seq-q6': 15, 'seq-q7': 15, 'dd-q6': 15, 'dd-q8': 15,
+  'st-q6': 15, 'st-q8': 15, 'st-q10': 15
+};
+
+function answerQ(qid, choice, btn) {
+  if (answeredQs[qid]) return;
+  answeredQs[qid] = true;
+
+  const isCorrect = choice === correctAnswers[qid];
+  const allBtns = btn.parentElement.querySelectorAll('.answer-btn');
+  const rat = document.getElementById('rat-' + qid);
+
+  allBtns.forEach(b => {
+    b.disabled = true;
+    const letter = b.getAttribute('onclick').match(/'([a-d])'/)[1];
+    if (letter === correctAnswers[qid]) b.classList.add('reveal-correct');
+  });
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    const pts = questionPoints[qid] || 10;
+    totalPts += pts;
+    correctCount++;
+    streakCount++;
+    // Streak bonus
+    if (streakCount > 0 && streakCount % 3 === 0) {
+      totalPts += 5;
+      showToast(`🔥 ${streakCount}-streak bonus! +5 pts!`);
+    }
+    if (streakCount >= 3) earnBadge('badge-streak3');
+  } else {
+    btn.classList.add('incorrect');
+    streakCount = 0;
+  }
+
+  if (rat) rat.classList.add('show');
+  updateStats();
+  checkBadges();
+}
+
+function updateStats() {
+  document.getElementById('total-pts').textContent = totalPts;
+  document.getElementById('sb-pts').textContent = totalPts;
+  document.getElementById('correct-count').textContent = correctCount;
+  document.getElementById('streak-count').textContent = streakCount;
+  document.getElementById('sb-badges').textContent = badgeCount;
+}
+
+function earnBadge(id) {
+  const el = document.getElementById(id);
+  if (el && !el.classList.contains('earned')) {
+    el.classList.add('earned');
+    badgeCount++;
+    updateStats();
+    showToast('🏅 Badge Unlocked: ' + el.querySelector('.badge-name').textContent);
+  }
+}
+
+function checkBadges() {
+  if (totalPts >= 10) earnBadge('badge-10pts');
+  if (totalPts >= 50) earnBadge('badge-50pts');
+  if (Object.keys(answeredQs).length >= 1) earnBadge('badge-starter');
+}
+
+function showToast(msg) {
+  const toast = document.createElement('div');
+  toast.style.cssText = `
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+    background:linear-gradient(135deg,#667eea,#764ba2); color:#fff;
+    border-radius:50px; padding:12px 28px; font-weight:800; font-size:0.9rem;
+    box-shadow:0 6px 22px rgba(102,126,234,0.5); z-index:9999;
+    animation: toastIn 0.3s ease;
+  `;
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2800);
+}
+
+// ── DRAG & DROP ──
+const correctOrder = [
+  'Patient Registration','Demographic Capture','Guarantor Setup',
+  'Insurance Verification','Authorization','Charge Capture','Coding',
+  'Claim Submission','Clearinghouse Edits','Adjudication',
+  'ERA / EOB','Payment Posting','Denial Follow-Up','Appeals','Collections'
+];
+
+let dragItems = [...correctOrder];
+let placedItems = new Array(15).fill(null);
+
+function initDrag() {
+  const pool = document.getElementById('drag-pool');
+  const target = document.getElementById('drag-target');
+  if (!pool || !target) return;
+
+  pool.innerHTML = ''; target.innerHTML = '';
+  let shuffled = [...correctOrder].sort(() => Math.random() - 0.5);
+
+  // Create pool items
+  shuffled.forEach(label => {
+    const el = document.createElement('div');
+    el.className = 'drag-item';
+    el.textContent = label;
+    el.draggable = true;
+    el.dataset.label = label;
+    el.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', label); el.classList.add('dragging'); });
+    el.addEventListener('dragend', () => el.classList.remove('dragging'));
+    pool.appendChild(el);
+  });
+
+  // Create target slots
+  for (let i = 1; i <= 15; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'drag-slot';
+    slot.dataset.slot = i;
+    slot.innerHTML = `<span class="slot-num">${i}.</span><span class="slot-label">Drop here...</span>`;
+    slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('over'); });
+    slot.addEventListener('dragleave', () => slot.classList.remove('over'));
+    slot.addEventListener('drop', e => {
+      e.preventDefault();
+      slot.classList.remove('over');
+      const label = e.dataTransfer.getData('text/plain');
+      // Remove from pool or old slot
+      const existing = document.querySelector(`.drag-item[data-label="${label}"]`);
+      if (existing) existing.remove();
+      // If slot had something, return to pool
+      if (slot.dataset.filled) {
+        const old = slot.dataset.filled;
+        const retEl = document.createElement('div');
+        retEl.className = 'drag-item';
+        retEl.textContent = old;
+        retEl.draggable = true;
+        retEl.dataset.label = old;
+        retEl.addEventListener('dragstart', ev => { ev.dataTransfer.setData('text/plain', old); retEl.classList.add('dragging'); });
+        retEl.addEventListener('dragend', () => retEl.classList.remove('dragging'));
+        document.getElementById('drag-pool').appendChild(retEl);
+      }
+      slot.innerHTML = `<span class="slot-num">${i}.</span><span class="slot-label">${label}</span>`;
+      slot.dataset.filled = label;
+    });
+    target.appendChild(slot);
+  }
+}
+
+function checkDragOrder() {
+  const slots = document.querySelectorAll('.drag-slot');
+  let correct = 0;
+  slots.forEach((slot, i) => {
+    const placed = slot.dataset.filled;
+    if (placed === correctOrder[i]) { correct++; slot.style.background = '#D1FAE5'; slot.style.borderColor = '#22C55E'; }
+    else if (placed) { slot.style.background = '#FEE2E2'; slot.style.borderColor = '#EF4444'; }
+  });
+  const result = document.getElementById('drag-result');
+  result.style.display = 'block';
+  if (correct === 15) {
+    result.innerHTML = `<div class="result-banner result-correct">🎉 Perfect! All 15 steps in correct order! +20 bonus points!</div>`;
+    totalPts += 20; updateStats(); earnBadge('badge-sequence');
+  } else {
+    result.innerHTML = `<div class="result-banner result-incorrect">You got ${correct}/15 correct. Check the highlighted slots and try again!</div>`;
+  }
+}
+
+function resetDrag() {
+  document.getElementById('drag-result').style.display = 'none';
+  initDrag();
+}
+
+function showCorrectOrder() {
+  const pool = document.getElementById('drag-pool');
+  const target = document.getElementById('drag-target');
+  pool.innerHTML = '';
+  const slots = target.querySelectorAll('.drag-slot');
+  slots.forEach((slot, i) => {
+    slot.innerHTML = `<span class="slot-num">${i+1}.</span><span class="slot-label">${correctOrder[i]}</span>`;
+    slot.dataset.filled = correctOrder[i];
+    slot.style.background = '#EFF6FF';
+    slot.style.borderColor = '#3B82F6';
+  });
+  const result = document.getElementById('drag-result');
+  result.style.display = 'block';
+  result.innerHTML = `<div class="result-banner result-correct">✅ Correct order shown! Study this carefully then reset and try again.</div>`;
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  initDrag();
+  earnBadge('badge-starter');
+});
+</script>
+</body>
+</html>
